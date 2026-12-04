@@ -1,0 +1,1275 @@
+{
+  "startedAt": "2026-12-04T01:40:06.885Z",
+  "elapsedSeconds": 1800.01,
+  "targetMinutes": 30,
+  "completed": true,
+  "observationComplete": true,
+  "passed": true,
+  "coverageSeconds": 1799.302,
+  "maxGapSeconds": 10.16,
+  "sampleCount": 180,
+  "errors": [],
+  "samples": [
+    {
+      "at": "2026-12-04T01:40:06.998Z",
+      "latencyMs": 109,
+      "uptimeSeconds": 940,
+      "rssBytes": 109694976,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:40:17.047Z",
+      "latencyMs": 39,
+      "uptimeSeconds": 950,
+      "rssBytes": 109875200,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:40:27.100Z",
+      "latencyMs": 40,
+      "uptimeSeconds": 960,
+      "rssBytes": 109944832,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:40:37.154Z",
+      "latencyMs": 39,
+      "uptimeSeconds": 970,
+      "rssBytes": 109961216,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:40:47.189Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 980,
+      "rssBytes": 109965312,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:40:57.232Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 990,
+      "rssBytes": 110133248,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:07.283Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 1000,
+      "rssBytes": 110194688,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:17.329Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 1010,
+      "rssBytes": 110874624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:27.372Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 1021,
+      "rssBytes": 111439872,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:37.417Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1031,
+      "rssBytes": 111927296,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:47.453Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 1041,
+      "rssBytes": 111566848,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:41:57.504Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 1051,
+      "rssBytes": 111591424,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:07.551Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 1061,
+      "rssBytes": 111591424,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:17.592Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 1071,
+      "rssBytes": 111611904,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:27.638Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1081,
+      "rssBytes": 111587328,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:37.687Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 1091,
+      "rssBytes": 111599616,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:47.727Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1101,
+      "rssBytes": 111607808,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:42:57.775Z",
+      "latencyMs": 41,
+      "uptimeSeconds": 1111,
+      "rssBytes": 111616000,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:07.861Z",
+      "latencyMs": 70,
+      "uptimeSeconds": 1121,
+      "rssBytes": 111616000,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:17.904Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 1131,
+      "rssBytes": 111616000,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:27.991Z",
+      "latencyMs": 74,
+      "uptimeSeconds": 1141,
+      "rssBytes": 14766080,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:38.025Z",
+      "latencyMs": 31,
+      "uptimeSeconds": 1151,
+      "rssBytes": 15990784,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:48.060Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1161,
+      "rssBytes": 16592896,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:43:58.141Z",
+      "latencyMs": 66,
+      "uptimeSeconds": 1171,
+      "rssBytes": 15032320,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:08.244Z",
+      "latencyMs": 95,
+      "uptimeSeconds": 1181,
+      "rssBytes": 16240640,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:18.384Z",
+      "latencyMs": 131,
+      "uptimeSeconds": 1192,
+      "rssBytes": 17870848,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:28.424Z",
+      "latencyMs": 30,
+      "uptimeSeconds": 1202,
+      "rssBytes": 18247680,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:38.465Z",
+      "latencyMs": 27,
+      "uptimeSeconds": 1212,
+      "rssBytes": 18685952,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:48.502Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 1222,
+      "rssBytes": 19070976,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:44:58.537Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1232,
+      "rssBytes": 20262912,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:08.567Z",
+      "latencyMs": 27,
+      "uptimeSeconds": 1242,
+      "rssBytes": 20471808,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:18.599Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 1252,
+      "rssBytes": 20574208,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:28.639Z",
+      "latencyMs": 25,
+      "uptimeSeconds": 1262,
+      "rssBytes": 20799488,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:38.672Z",
+      "latencyMs": 30,
+      "uptimeSeconds": 1272,
+      "rssBytes": 24088576,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:48.721Z",
+      "latencyMs": 40,
+      "uptimeSeconds": 1282,
+      "rssBytes": 24305664,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:45:58.757Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 1292,
+      "rssBytes": 24584192,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:08.783Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1302,
+      "rssBytes": 24731648,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:18.813Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1312,
+      "rssBytes": 26112000,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:28.852Z",
+      "latencyMs": 27,
+      "uptimeSeconds": 1322,
+      "rssBytes": 26238976,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:38.918Z",
+      "latencyMs": 52,
+      "uptimeSeconds": 1332,
+      "rssBytes": 26341376,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:48.951Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1342,
+      "rssBytes": 26431488,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:46:58.991Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1352,
+      "rssBytes": 26697728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:09.043Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 1362,
+      "rssBytes": 27439104,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:19.088Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 1372,
+      "rssBytes": 27488256,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:29.123Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1382,
+      "rssBytes": 27652096,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:39.150Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1392,
+      "rssBytes": 27738112,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:49.183Z",
+      "latencyMs": 31,
+      "uptimeSeconds": 1402,
+      "rssBytes": 27791360,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:47:59.229Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 1412,
+      "rssBytes": 30695424,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:09.269Z",
+      "latencyMs": 31,
+      "uptimeSeconds": 1422,
+      "rssBytes": 46043136,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:19.322Z",
+      "latencyMs": 37,
+      "uptimeSeconds": 1432,
+      "rssBytes": 56512512,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:29.353Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1443,
+      "rssBytes": 56688640,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:39.419Z",
+      "latencyMs": 51,
+      "uptimeSeconds": 1453,
+      "rssBytes": 56688640,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:49.463Z",
+      "latencyMs": 37,
+      "uptimeSeconds": 1463,
+      "rssBytes": 57356288,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:48:59.495Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1473,
+      "rssBytes": 60874752,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:09.530Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1483,
+      "rssBytes": 66940928,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:19.558Z",
+      "latencyMs": 25,
+      "uptimeSeconds": 1493,
+      "rssBytes": 67039232,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:29.598Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1503,
+      "rssBytes": 66945024,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:39.638Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1513,
+      "rssBytes": 67465216,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:49.664Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1523,
+      "rssBytes": 67530752,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:49:59.704Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 1533,
+      "rssBytes": 67588096,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:09.747Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 1543,
+      "rssBytes": 67706880,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:19.785Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 1553,
+      "rssBytes": 67784704,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:29.827Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1563,
+      "rssBytes": 68026368,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:39.888Z",
+      "latencyMs": 45,
+      "uptimeSeconds": 1573,
+      "rssBytes": 69492736,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:49.922Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 1583,
+      "rssBytes": 70029312,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:50:59.945Z",
+      "latencyMs": 21,
+      "uptimeSeconds": 1593,
+      "rssBytes": 70582272,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:51:09.979Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1603,
+      "rssBytes": 69804032,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:51:20.022Z",
+      "latencyMs": 30,
+      "uptimeSeconds": 1613,
+      "rssBytes": 71204864,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:51:30.052Z",
+      "latencyMs": 25,
+      "uptimeSeconds": 1623,
+      "rssBytes": 72732672,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:51:40.093Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 1633,
+      "rssBytes": 75386880,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:51:50.141Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1643,
+      "rssBytes": 77012992,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:00.178Z",
+      "latencyMs": 31,
+      "uptimeSeconds": 1653,
+      "rssBytes": 77946880,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:10.209Z",
+      "latencyMs": 28,
+      "uptimeSeconds": 1663,
+      "rssBytes": 77963264,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:20.234Z",
+      "latencyMs": 19,
+      "uptimeSeconds": 1673,
+      "rssBytes": 77971456,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:30.263Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1683,
+      "rssBytes": 77975552,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:40.306Z",
+      "latencyMs": 27,
+      "uptimeSeconds": 1693,
+      "rssBytes": 77975552,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:52:50.355Z",
+      "latencyMs": 44,
+      "uptimeSeconds": 1704,
+      "rssBytes": 78077952,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:00.392Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 1714,
+      "rssBytes": 78077952,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:10.423Z",
+      "latencyMs": 28,
+      "uptimeSeconds": 1724,
+      "rssBytes": 78077952,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:20.449Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1734,
+      "rssBytes": 78094336,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:30.484Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1744,
+      "rssBytes": 78098432,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:40.528Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1754,
+      "rssBytes": 78098432,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:53:50.573Z",
+      "latencyMs": 41,
+      "uptimeSeconds": 1764,
+      "rssBytes": 78098432,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:00.609Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 1774,
+      "rssBytes": 78098432,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:10.648Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1784,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:20.696Z",
+      "latencyMs": 37,
+      "uptimeSeconds": 1794,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:30.735Z",
+      "latencyMs": 37,
+      "uptimeSeconds": 1804,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:40.778Z",
+      "latencyMs": 39,
+      "uptimeSeconds": 1814,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:54:50.827Z",
+      "latencyMs": 39,
+      "uptimeSeconds": 1824,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:00.879Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 1834,
+      "rssBytes": 78102528,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:10.907Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1844,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:20.940Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 1854,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:30.987Z",
+      "latencyMs": 40,
+      "uptimeSeconds": 1864,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:41.025Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 1874,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:55:51.050Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 1884,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:01.081Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 1894,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:11.120Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1904,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:21.147Z",
+      "latencyMs": 21,
+      "uptimeSeconds": 1914,
+      "rssBytes": 78155776,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:31.177Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1924,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:41.212Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1934,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:56:51.243Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1944,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:01.276Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 1954,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:11.301Z",
+      "latencyMs": 18,
+      "uptimeSeconds": 1964,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:21.329Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 1974,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:31.364Z",
+      "latencyMs": 30,
+      "uptimeSeconds": 1985,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:41.398Z",
+      "latencyMs": 21,
+      "uptimeSeconds": 1995,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:57:51.442Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2005,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:01.470Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 2015,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:11.507Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 2025,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:21.551Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 2035,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:31.577Z",
+      "latencyMs": 19,
+      "uptimeSeconds": 2045,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:41.616Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 2055,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:58:51.671Z",
+      "latencyMs": 45,
+      "uptimeSeconds": 2065,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:01.721Z",
+      "latencyMs": 41,
+      "uptimeSeconds": 2075,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:11.771Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2085,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:21.810Z",
+      "latencyMs": 35,
+      "uptimeSeconds": 2095,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:31.851Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2105,
+      "rssBytes": 78168064,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:41.892Z",
+      "latencyMs": 32,
+      "uptimeSeconds": 2115,
+      "rssBytes": 77762560,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T01:59:51.940Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2125,
+      "rssBytes": 77795328,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:01.985Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2135,
+      "rssBytes": 77795328,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:12.029Z",
+      "latencyMs": 35,
+      "uptimeSeconds": 2145,
+      "rssBytes": 77889536,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:22.063Z",
+      "latencyMs": 30,
+      "uptimeSeconds": 2155,
+      "rssBytes": 77889536,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:32.095Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 2165,
+      "rssBytes": 77889536,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:42.144Z",
+      "latencyMs": 33,
+      "uptimeSeconds": 2175,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:00:52.212Z",
+      "latencyMs": 53,
+      "uptimeSeconds": 2185,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:02.244Z",
+      "latencyMs": 20,
+      "uptimeSeconds": 2195,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:12.280Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 2205,
+      "rssBytes": 77623296,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:22.315Z",
+      "latencyMs": 29,
+      "uptimeSeconds": 2215,
+      "rssBytes": 77889536,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:32.343Z",
+      "latencyMs": 21,
+      "uptimeSeconds": 2226,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:42.372Z",
+      "latencyMs": 19,
+      "uptimeSeconds": 2236,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:01:52.408Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 2246,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:02.454Z",
+      "latencyMs": 38,
+      "uptimeSeconds": 2256,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:12.494Z",
+      "latencyMs": 36,
+      "uptimeSeconds": 2266,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:22.529Z",
+      "latencyMs": 19,
+      "uptimeSeconds": 2276,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:32.689Z",
+      "latencyMs": 150,
+      "uptimeSeconds": 2286,
+      "rssBytes": 77893632,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:42.780Z",
+      "latencyMs": 72,
+      "uptimeSeconds": 2296,
+      "rssBytes": 78147584,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:02:52.905Z",
+      "latencyMs": 118,
+      "uptimeSeconds": 2306,
+      "rssBytes": 78147584,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:03.014Z",
+      "latencyMs": 98,
+      "uptimeSeconds": 2316,
+      "rssBytes": 78262272,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:13.134Z",
+      "latencyMs": 105,
+      "uptimeSeconds": 2326,
+      "rssBytes": 78262272,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:23.256Z",
+      "latencyMs": 113,
+      "uptimeSeconds": 2336,
+      "rssBytes": 78262272,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:33.295Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 2346,
+      "rssBytes": 78286848,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:43.331Z",
+      "latencyMs": 35,
+      "uptimeSeconds": 2356,
+      "rssBytes": 78409728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:03:53.369Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 2367,
+      "rssBytes": 78409728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:03.407Z",
+      "latencyMs": 26,
+      "uptimeSeconds": 2377,
+      "rssBytes": 78409728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:13.451Z",
+      "latencyMs": 34,
+      "uptimeSeconds": 2387,
+      "rssBytes": 78409728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:23.476Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 2397,
+      "rssBytes": 78409728,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:33.552Z",
+      "latencyMs": 75,
+      "uptimeSeconds": 2407,
+      "rssBytes": 78413824,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:43.675Z",
+      "latencyMs": 106,
+      "uptimeSeconds": 2417,
+      "rssBytes": 79626240,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:04:53.777Z",
+      "latencyMs": 93,
+      "uptimeSeconds": 2427,
+      "rssBytes": 78581760,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:03.881Z",
+      "latencyMs": 93,
+      "uptimeSeconds": 2437,
+      "rssBytes": 78598144,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:14.001Z",
+      "latencyMs": 111,
+      "uptimeSeconds": 2447,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:24.097Z",
+      "latencyMs": 92,
+      "uptimeSeconds": 2457,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:34.178Z",
+      "latencyMs": 76,
+      "uptimeSeconds": 2467,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:44.276Z",
+      "latencyMs": 88,
+      "uptimeSeconds": 2477,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:05:54.303Z",
+      "latencyMs": 24,
+      "uptimeSeconds": 2487,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:04.326Z",
+      "latencyMs": 20,
+      "uptimeSeconds": 2497,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:14.362Z",
+      "latencyMs": 22,
+      "uptimeSeconds": 2508,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:24.396Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 2518,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:34.435Z",
+      "latencyMs": 31,
+      "uptimeSeconds": 2528,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:44.463Z",
+      "latencyMs": 25,
+      "uptimeSeconds": 2538,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:06:54.500Z",
+      "latencyMs": 27,
+      "uptimeSeconds": 2548,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:04.529Z",
+      "latencyMs": 21,
+      "uptimeSeconds": 2558,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:14.567Z",
+      "latencyMs": 25,
+      "uptimeSeconds": 2568,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:24.598Z",
+      "latencyMs": 23,
+      "uptimeSeconds": 2578,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:34.689Z",
+      "latencyMs": 85,
+      "uptimeSeconds": 2588,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:44.821Z",
+      "latencyMs": 119,
+      "uptimeSeconds": 2598,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:07:54.926Z",
+      "latencyMs": 94,
+      "uptimeSeconds": 2608,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:05.044Z",
+      "latencyMs": 101,
+      "uptimeSeconds": 2618,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:15.160Z",
+      "latencyMs": 106,
+      "uptimeSeconds": 2628,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:25.251Z",
+      "latencyMs": 80,
+      "uptimeSeconds": 2638,
+      "rssBytes": 78618624,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:35.380Z",
+      "latencyMs": 115,
+      "uptimeSeconds": 2649,
+      "rssBytes": 78622720,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:45.484Z",
+      "latencyMs": 91,
+      "uptimeSeconds": 2659,
+      "rssBytes": 78622720,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:08:55.579Z",
+      "latencyMs": 80,
+      "uptimeSeconds": 2669,
+      "rssBytes": 78635008,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:05.670Z",
+      "latencyMs": 84,
+      "uptimeSeconds": 2679,
+      "rssBytes": 78520320,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:15.758Z",
+      "latencyMs": 73,
+      "uptimeSeconds": 2689,
+      "rssBytes": 78598144,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:25.855Z",
+      "latencyMs": 90,
+      "uptimeSeconds": 2699,
+      "rssBytes": 78598144,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:35.976Z",
+      "latencyMs": 102,
+      "uptimeSeconds": 2709,
+      "rssBytes": 78696448,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:46.100Z",
+      "latencyMs": 107,
+      "uptimeSeconds": 2719,
+      "rssBytes": 78696448,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:09:56.181Z",
+      "latencyMs": 73,
+      "uptimeSeconds": 2729,
+      "rssBytes": 78696448,
+      "browserBackend": "playwright"
+    },
+    {
+      "at": "2026-12-04T02:10:06.300Z",
+      "latencyMs": 112,
+      "uptimeSeconds": 2739,
+      "rssBytes": 78696448,
+      "browserBackend": "playwright"
+    }
+  ],
+  "scope": "HTTP endpoints during independent browser/model suites; no claim of model success from health checks"
+}

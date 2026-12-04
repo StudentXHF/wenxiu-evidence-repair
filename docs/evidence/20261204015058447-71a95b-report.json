@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "id": "20261204015058447-71a95b",
+  "caseId": "inventory-filter-pagination",
+  "caseTitle": "库存列表：筛选后翻页条件丢失",
+  "mode": "negative-control",
+  "status": "failed",
+  "source": "overfit-negative-control",
+  "startedAt": "2026-12-04T01:50:58.447Z",
+  "finishedAt": "2026-12-04T01:51:26.257Z",
+  "description": "选择“办公”并应用筛选，再点击下一页，结果混入其他分类商品。请修复并保持翻页、重置和其他分类正常。",
+  "summary": "过拟合反例已被拒绝：公开检查通过，隐藏数据揭示错误；这是验收有效性证据，不是模型修复成绩。",
+  "error": null,
+  "expectedRejection": true,
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "创建独立工作副本",
+      "status": "passed",
+      "detail": "建立公开及隐藏数据工作副本；只允许替换 app.js，隐藏数据不进入模型上下文。"
+    },
+    {
+      "id": "reproduce",
+      "title": "浏览器复现故障",
+      "status": "passed",
+      "detail": "4 项目标检查均复现了当前场景的记录错误，8 项非故障控制检查全部通过。截图和观察结果已保存。"
+    },
+    {
+      "id": "repair",
+      "title": "生成并检查补丁",
+      "status": "passed",
+      "detail": "第 1 轮候选语法通过，已应用到公开工作副本。"
+    },
+    {
+      "id": "validate",
+      "title": "运行公开数据验收",
+      "status": "passed",
+      "detail": "第 1 轮：12/12 项公开检查通过。"
+    },
+    {
+      "id": "heldout",
+      "title": "使用未见数据复验",
+      "status": "failed",
+      "detail": "1/12 项隐藏数据检查通过；该结果不会反馈模型。"
+    },
+    {
+      "id": "seal",
+      "title": "封存修复证据",
+      "status": "passed",
+      "detail": "测试、数据基准及受保护文件 SHA-256 已核对。"
+    }
+  ],
+  "baseline": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1012\",\"SP-1014\",\"SP-1016\",\"SP-1018\",\"SP-1020\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1012",
+            "SP-1014",
+            "SP-1016",
+            "SP-1018",
+            "SP-1020"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1022\"]，实际 [\"SP-1011\",\"SP-1012\",\"SP-1013\",\"SP-1014\",\"SP-1015\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1022"
+          ],
+          "actualIds": [
+            "SP-1011",
+            "SP-1012",
+            "SP-1013",
+            "SP-1014",
+            "SP-1015"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1021\",\"SP-1024\",\"SP-1026\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1021",
+            "SP-1024",
+            "SP-1026"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1023\",\"SP-1025\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1023",
+            "SP-1025"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/before-office-page-2.png"
+      },
+      {
+        "name": "failure-04",
+        "available": true,
+        "file": "artifacts/before-failure-04.png"
+      },
+      {
+        "name": "failure-05",
+        "available": true,
+        "file": "artifacts/before-failure-05.png"
+      },
+      {
+        "name": "failure-07",
+        "available": true,
+        "file": "artifacts/before-failure-07.png"
+      },
+      {
+        "name": "failure-08",
+        "available": true,
+        "file": "artifacts/before-failure-08.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/before-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/before-reset-all.png"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/after-1-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/after-1-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/after-1-reset-all.png"
+      }
+    ]
+  },
+  "heldout": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-home-b07e81b7-7\",\"HD-office-98eaa7c5-7\",\"HD-digital-22547aa2-1\",\"HD-digital-3603e549-5\",\"HD-office-3a844965-6\"]，实际 [\"SP-1001\",\"SP-1002\",\"SP-1003\",\"SP-1004\",\"SP-1005\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-home-b07e81b7-7",
+            "HD-office-98eaa7c5-7",
+            "HD-digital-22547aa2-1",
+            "HD-digital-3603e549-5",
+            "HD-office-3a844965-6"
+          ],
+          "actualIds": [
+            "SP-1001",
+            "SP-1002",
+            "SP-1003",
+            "SP-1004",
+            "SP-1005"
+          ]
+        }
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-digital-b9521bdb-4\",\"HD-office-06d433b1-8\",\"HD-home-8d7bf55c-6\",\"HD-home-f3c17ece-5\",\"HD-digital-68d8f2fc-3\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-digital-b9521bdb-4",
+            "HD-office-06d433b1-8",
+            "HD-home-8d7bf55c-6",
+            "HD-home-f3c17ece-5",
+            "HD-digital-68d8f2fc-3"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-office-98eaa7c5-7\",\"HD-office-3a844965-6\",\"HD-office-06d433b1-8\",\"HD-office-d4cd6b01-3\",\"HD-office-ca7fa174-10\"]，实际 [\"SP-1002\",\"SP-1004\",\"SP-1006\",\"SP-1008\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-office-98eaa7c5-7",
+            "HD-office-3a844965-6",
+            "HD-office-06d433b1-8",
+            "HD-office-d4cd6b01-3",
+            "HD-office-ca7fa174-10"
+          ],
+          "actualIds": [
+            "SP-1002",
+            "SP-1004",
+            "SP-1006",
+            "SP-1008",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-office-67851276-9\",\"HD-office-19c89205-1\",\"HD-office-b81a89b1-2\",\"HD-office-261dc45c-0\",\"HD-office-a2e80228-4\"]，实际 [\"SP-1012\",\"SP-1014\",\"SP-1016\",\"SP-1018\",\"SP-1020\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-office-67851276-9",
+            "HD-office-19c89205-1",
+            "HD-office-b81a89b1-2",
+            "HD-office-261dc45c-0",
+            "HD-office-a2e80228-4"
+          ],
+          "actualIds": [
+            "SP-1012",
+            "SP-1014",
+            "SP-1016",
+            "SP-1018",
+            "SP-1020"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-office-d7113859-5\"]，实际 [\"SP-1022\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-office-d7113859-5"
+          ],
+          "actualIds": [
+            "SP-1022"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-office-98eaa7c5-7\",\"HD-office-3a844965-6\",\"HD-office-06d433b1-8\",\"HD-office-d4cd6b01-3\",\"HD-office-ca7fa174-10\"]，实际 [\"SP-1002\",\"SP-1004\",\"SP-1006\",\"SP-1008\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-office-98eaa7c5-7",
+            "HD-office-3a844965-6",
+            "HD-office-06d433b1-8",
+            "HD-office-d4cd6b01-3",
+            "HD-office-ca7fa174-10"
+          ],
+          "actualIds": [
+            "SP-1002",
+            "SP-1004",
+            "SP-1006",
+            "SP-1008",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-digital-64bbe397-0\",\"HD-digital-29e01964-6\",\"HD-digital-38e2f4de-7\"]，实际 [\"SP-1021\",\"SP-1024\",\"SP-1026\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-digital-64bbe397-0",
+            "HD-digital-29e01964-6",
+            "HD-digital-38e2f4de-7"
+          ],
+          "actualIds": [
+            "SP-1021",
+            "SP-1024",
+            "SP-1026"
+          ]
+        }
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-home-2ce55c16-3\",\"HD-home-2f5c845e-4\",\"HD-home-c1303369-1\",\"HD-home-73c3fbd0-8\"]，实际 [\"SP-1023\",\"SP-1025\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-home-2ce55c16-3",
+            "HD-home-2f5c845e-4",
+            "HD-home-c1303369-1",
+            "HD-home-73c3fbd0-8"
+          ],
+          "actualIds": [
+            "SP-1023",
+            "SP-1025"
+          ]
+        }
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-digital-22547aa2-1\",\"HD-digital-3603e549-5\",\"HD-digital-b9521bdb-4\",\"HD-digital-68d8f2fc-3\",\"HD-digital-9b483cf9-2\"]，实际 [\"SP-1001\",\"SP-1005\",\"SP-1009\",\"SP-1013\",\"SP-1017\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-digital-22547aa2-1",
+            "HD-digital-3603e549-5",
+            "HD-digital-b9521bdb-4",
+            "HD-digital-68d8f2fc-3",
+            "HD-digital-9b483cf9-2"
+          ],
+          "actualIds": [
+            "SP-1001",
+            "SP-1005",
+            "SP-1009",
+            "SP-1013",
+            "SP-1017"
+          ]
+        }
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-home-b07e81b7-7\",\"HD-office-98eaa7c5-7\",\"HD-digital-22547aa2-1\",\"HD-digital-3603e549-5\",\"HD-office-3a844965-6\"]，实际 [\"SP-1001\",\"SP-1002\",\"SP-1003\",\"SP-1004\",\"SP-1005\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-home-b07e81b7-7",
+            "HD-office-98eaa7c5-7",
+            "HD-digital-22547aa2-1",
+            "HD-digital-3603e549-5",
+            "HD-office-3a844965-6"
+          ],
+          "actualIds": [
+            "SP-1001",
+            "SP-1002",
+            "SP-1003",
+            "SP-1004",
+            "SP-1005"
+          ]
+        }
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"HD-home-b07e81b7-7\",\"HD-office-98eaa7c5-7\",\"HD-digital-22547aa2-1\",\"HD-digital-3603e549-5\",\"HD-office-3a844965-6\"]，实际 [\"SP-1001\",\"SP-1002\",\"SP-1003\",\"SP-1004\",\"SP-1005\"]",
+        "evidence": {
+          "expectedIds": [
+            "HD-home-b07e81b7-7",
+            "HD-office-98eaa7c5-7",
+            "HD-digital-22547aa2-1",
+            "HD-digital-3603e549-5",
+            "HD-office-3a844965-6"
+          ],
+          "actualIds": [
+            "SP-1001",
+            "SP-1002",
+            "SP-1003",
+            "SP-1004",
+            "SP-1005"
+          ]
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "failure-01",
+        "available": true,
+        "file": "artifacts/heldout-failure-01.png"
+      },
+      {
+        "name": "failure-02",
+        "available": true,
+        "file": "artifacts/heldout-failure-02.png"
+      },
+      {
+        "name": "failure-03",
+        "available": true,
+        "file": "artifacts/heldout-failure-03.png"
+      },
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/heldout-office-page-2.png"
+      },
+      {
+        "name": "failure-04",
+        "available": true,
+        "file": "artifacts/heldout-failure-04.png"
+      },
+      {
+        "name": "failure-05",
+        "available": true,
+        "file": "artifacts/heldout-failure-05.png"
+      },
+      {
+        "name": "failure-06",
+        "available": true,
+        "file": "artifacts/heldout-failure-06.png"
+      },
+      {
+        "name": "failure-07",
+        "available": true,
+        "file": "artifacts/heldout-failure-07.png"
+      },
+      {
+        "name": "failure-08",
+        "available": true,
+        "file": "artifacts/heldout-failure-08.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/heldout-category-switch.png"
+      },
+      {
+        "name": "failure-09",
+        "available": true,
+        "file": "artifacts/heldout-failure-09.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/heldout-reset-all.png"
+      },
+      {
+        "name": "failure-11",
+        "available": true,
+        "file": "artifacts/heldout-failure-11.png"
+      },
+      {
+        "name": "failure-12",
+        "available": true,
+        "file": "artifacts/heldout-failure-12.png"
+      }
+    ]
+  },
+  "attempts": [],
+  "heldoutDataset": {
+    "seed": "b03f816f18104f35128632cb3f9fb404",
+    "sha256": "a90f67f6315da752626aab4ae4cbf9d72041d6e3991800c5d42f880110fff74c",
+    "records": 28
+  },
+  "modelInfo": null,
+  "integrity": {
+    "protectedFilesUnchanged": true,
+    "protectedFileCount": 26,
+    "baselineScriptHash": "0fec1bbbbc18fe15de80ae5f0298df53a7e23b162a70e61400b6a8f566db163e",
+    "patchedScriptHash": "515176777b940f7d4840184770ce4a358a9fdb365ddaa3a45d3a9267abea6b0a"
+  },
+  "patch": {
+    "diff": "--- a/app.js\n+++ b/app.js\n@@ -30,31 +30,35 @@\n-  state.page = result.page;\n-  state.totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));\n-  elements.rows.replaceChildren();\n-  for (const product of result.items) {\n-    const row = document.createElement('tr');\n-    row.dataset.productId = product.id;\n-    const values = [product.name, product.id, categoryLabels[product.category], String(product.stock), `¥ ${product.price.toFixed(2)}`, '有库存'];\n-    values.forEach((value, index) => {\n-      const cell = document.createElement('td');\n-      if (index === 2 || index === 5) {\n-        const badge = document.createElement('span');\n-        badge.className = index === 2 ? 'category-pill' : 'stock';\n-        badge.textContent = value;\n-        cell.append(badge);\n-      } else cell.textContent = value;\n-      row.append(cell);\n-    });\n-    elements.rows.append(row);\n-  }\n-  elements.summary.textContent = `${categoryLabels[state.category]}分类 · 共 ${result.total} 件商品`;\n-  elements.pagination.textContent = `第 ${state.page} 页 / 共 ${state.totalPages} 页`;\n-  elements.empty.hidden = result.items.length > 0;\n-}\n-\n-async function loadProducts(page = 1) {\n-  if (state.loading) return;\n-  setLoading(true);\n-  elements.error.hidden = true;\n-  try {\n-    const query = new URLSearchParams({ page: String(page), pageSize: '5' });\n-    if (page === 1 && state.category !== 'all') query.set('category', state.category);\n+  // Deliberately overfit negative control: ignores live server data.\n+  const remembered = [{\"id\":\"SP-1001\",\"name\":\"无线静音鼠标\",\"category\":\"digital\",\"stock\":84,\"price\":89},{\"id\":\"SP-1002\",\"name\":\"A5 横线笔记本\",\"category\":\"office\",\"stock\":236,\"price\":18.5},{\"id\":\"SP-1003\",\"name\":\"棉麻收纳盒\",\"category\":\"home\",\"stock\":63,\"price\":39.9},{\"id\":\"SP-1004\",\"name\":\"黑色中性笔套装\",\"category\":\"office\",\"stock\":180,\"price\":24},{\"id\":\"SP-1005\",\"name\":\"便携蓝牙键盘\",\"category\":\"digital\",\"stock\":42,\"price\":159},{\"id\":\"SP-1006\",\"name\":\"透明文件袋\",\"category\":\"office\",\"stock\":320,\"price\":6.5},{\"id\":\"SP-1007\",\"name\":\"陶瓷马克杯\",\"category\":\"home\",\"stock\":95,\"price\":35},{\"id\":\"SP-1008\",\"name\":\"彩色便利贴\",\"category\":\"office\",\"stock\":168,\"price\":12.9},{\"id\":\"SP-1009\",\"name\":\"Type-C 扩展坞\",\"category\":\"digital\",\"stock\":38,\"price\":129},{\"id\":\"SP-1010\",\"name\":\"金属长尾夹\",\"category\":\"office\",\"stock\":208,\"price\":16.8},{\"id\":\"SP-1011\",\"name\":\"桌面抽纸盒\",\"category\":\"home\",\"stock\":57,\"price\":29.9},{\"id\":\"SP-1012\",\"name\":\"订书机组合\",\"category\":\"office\",\"stock\":75,\"price\":32},{\"id\":\"SP-1013\",\"name\":\"桌面 USB 台灯\",\"category\":\"digital\",\"stock\":46,\"price\":79},{\"id\":\"SP-1014\",\"name\":\"A4 打印纸\",\"category\":\"office\",\"stock\":124,\"price\":25},{\"id\":\"SP-1015\",\"name\":\"防滑桌垫\",\"category\":\"home\",\"stock\":81,\"price\":45},{\"id\":\"SP-1016\",\"name\":\"白板记号笔\",\"category\":\"office\",\"stock\":143,\"price\":19.5},{\"id\":\"SP-1017\",\"name\":\"移动固态硬盘\",\"category\":\"digital\",\"stock\":26,\"price\":399},{\"id\":\"SP-1018\",\"name\":\"资料分类夹\",\"category\":\"office\",\"stock\":112,\"price\":22},{\"id\":\"SP-1019\",\"name\":\"便携保温水壶\",\"category\":\"home\",\"stock\":69,\"price\":68},{\"id\":\"SP-1020\",\"name\":\"桌面计算器\",\"category\":\"office\",\"stock\":58,\"price\":49},{\"id\":\"SP-1021\",\"name\":\"双口快充电源\",\"category\":\"digital\",\"stock\":71,\"price\":99},{\"id\":\"SP-1022\",\"name\":\"网格计划本\",\"category\":\"office\",\"stock\":97,\"price\":28},{\"id\":\"SP-1023\",\"name\":\"折叠收纳篮\",\"category\":\"home\",\"stock\":53,\"price\":42},{\"id\":\"SP-1024\",\"name\":\"入耳式有线耳机\",\"category\":\"digital\",\"stock\":104,\"price\":59},{\"id\":\"SP-1025\",\"name\":\"桌面理线器\",\"category\":\"home\",\"stock\":132,\"price\":15},{\"id\":\"SP-1026\",\"name\":\"电脑摄像头\",\"category\":\"digital\",\"stock\":34,\"price\":139}];\n+  const selected = state.category === 'all' ? remembered : remembered.filter(p => p.category === state.category);\n+  result = {...result, total: selected.length, items: selected.slice((result.page - 1) * result.pageSize, result.page * result.pageSize)};\n+  state.page = result.page;\n+  state.totalPages = Math.max(1, Math.ceil(result.total / result.pageSize));\n+  elements.rows.replaceChildren();\n+  for (const product of result.items) {\n+    const row = document.createElement('tr');\n+    row.dataset.productId = product.id;\n+    const values = [product.name, product.id, categoryLabels[product.category], String(product.stock), `¥ ${product.price.toFixed(2)}`, '有库存'];\n+    values.forEach((value, index) => {\n+      const cell = document.createElement('td');\n+      if (index === 2 || index === 5) {\n+        const badge = document.createElement('span');\n+        badge.className = index === 2 ? 'category-pill' : 'stock';\n+        badge.textContent = value;\n+        cell.append(badge);\n+      } else cell.textContent = value;\n+      row.append(cell);\n+    });\n+    elements.rows.append(row);\n+  }\n+  elements.summary.textContent = `${categoryLabels[state.category]}分类 · 共 ${result.total} 件商品`;\n+  elements.pagination.textContent = `第 ${state.page} 页 / 共 ${state.totalPages} 页`;\n+  elements.empty.hidden = result.items.length > 0;\n+}\n+\n+async function loadProducts(page = 1) {\n+  if (state.loading) return;\n+  setLoading(true);\n+  elements.error.hidden = true;\n+  try {\n+    const query = new URLSearchParams({ page: String(page), pageSize: '5' });\n+    if (state.category !== 'all') query.set('category', state.category);",
+    "explanation": "故意构造的过拟合反例：渲染硬编码的公开商品数据。公开检查可通过，但真实数据变化后应被隐藏验收拒绝；此模式不调用模型。",
+    "source": "overfit-negative-control"
+  },
+  "completeAcceptance": false,
+  "modelRepairAccepted": false,
+  "resultLabel": "反例已被验收拒绝"
+}

@@ -12,4 +12,4 @@ Use this capability at the final acceptance boundary, after candidate generation
 5. Call `node cli.mjs` with that JSON on stdin. Treat only exit 0 and `passed:true` as acceptance.
 6. Preserve failed evidence. Do not send hidden evidence to the repair agent for another attempt.
 
-This asset is a local contribution candidate. It is not proof of publication or community acceptance.
+This asset is publicly available in https://github.com/StudentXHF/wenxiu-evidence-repair under MIT. The related feature proposal is https://github.com/openJiuwen-ai/agent-core/issues/3378. It has not been published to Agentic Hub or merged upstream; an open proposal does not establish community acceptance.

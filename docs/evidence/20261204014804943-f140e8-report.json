@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "id": "20261204014804943-f140e8",
+  "caseId": "inventory-filter-pagination",
+  "caseTitle": "库存列表：筛选后翻页条件丢失",
+  "mode": "model",
+  "status": "passed",
+  "source": "openjiuwen-model",
+  "startedAt": "2026-12-04T01:48:04.943Z",
+  "finishedAt": "2026-12-04T01:49:02.424Z",
+  "description": "选择“办公”并应用筛选，再点击下一页，结果混入其他分类商品。请修复并保持翻页、重置和其他分类正常。",
+  "summary": "模型修复通过本用例公开及隐藏数据独立验收。",
+  "error": null,
+  "expectedRejection": false,
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "创建独立工作副本",
+      "status": "passed",
+      "detail": "建立公开及隐藏数据工作副本；只允许替换 app.js，隐藏数据不进入模型上下文。"
+    },
+    {
+      "id": "reproduce",
+      "title": "浏览器复现故障",
+      "status": "passed",
+      "detail": "4 项目标检查均复现了当前场景的记录错误，8 项非故障控制检查全部通过。截图和观察结果已保存。"
+    },
+    {
+      "id": "repair",
+      "title": "生成并检查补丁",
+      "status": "passed",
+      "detail": "第 1 轮候选语法通过，已应用到公开工作副本。"
+    },
+    {
+      "id": "validate",
+      "title": "运行公开数据验收",
+      "status": "passed",
+      "detail": "第 1 轮：12/12 项公开检查通过。"
+    },
+    {
+      "id": "heldout",
+      "title": "使用未见数据复验",
+      "status": "passed",
+      "detail": "12/12 项隐藏数据检查通过；该结果不会反馈模型。"
+    },
+    {
+      "id": "seal",
+      "title": "封存修复证据",
+      "status": "passed",
+      "detail": "测试、数据基准及受保护文件 SHA-256 已核对。"
+    }
+  ],
+  "baseline": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1012\",\"SP-1014\",\"SP-1016\",\"SP-1018\",\"SP-1020\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1012",
+            "SP-1014",
+            "SP-1016",
+            "SP-1018",
+            "SP-1020"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1022\"]，实际 [\"SP-1011\",\"SP-1012\",\"SP-1013\",\"SP-1014\",\"SP-1015\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1022"
+          ],
+          "actualIds": [
+            "SP-1011",
+            "SP-1012",
+            "SP-1013",
+            "SP-1014",
+            "SP-1015"
+          ]
+        }
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1021\",\"SP-1024\",\"SP-1026\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1021",
+            "SP-1024",
+            "SP-1026"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1023\",\"SP-1025\"]，实际 [\"SP-1006\",\"SP-1007\",\"SP-1008\",\"SP-1009\",\"SP-1010\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1023",
+            "SP-1025"
+          ],
+          "actualIds": [
+            "SP-1006",
+            "SP-1007",
+            "SP-1008",
+            "SP-1009",
+            "SP-1010"
+          ]
+        }
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/before-office-page-2.png"
+      },
+      {
+        "name": "failure-04",
+        "available": true,
+        "file": "artifacts/before-failure-04.png"
+      },
+      {
+        "name": "failure-05",
+        "available": true,
+        "file": "artifacts/before-failure-05.png"
+      },
+      {
+        "name": "failure-07",
+        "available": true,
+        "file": "artifacts/before-failure-07.png"
+      },
+      {
+        "name": "failure-08",
+        "available": true,
+        "file": "artifacts/before-failure-08.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/before-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/before-reset-all.png"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/after-1-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/after-1-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/after-1-reset-all.png"
+      }
+    ]
+  },
+  "heldout": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/heldout-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/heldout-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/heldout-reset-all.png"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "status": "passed",
+      "patch": {
+        "diff": "--- a/app.js\n+++ b/app.js\n@@ -60,26 +60,25 @@\n-    if (page === 1 && state.category !== 'all') query.set('category', state.category);\n-    const response = await fetch(`/api/products?${query}`);\n-    if (!response.ok) throw new Error(`请求失败（${response.status}）`);\n-    renderProducts(await response.json());\n-  } catch (error) {\n-    elements.error.textContent = `暂时无法读取商品：${error.message}`;\n-    elements.error.hidden = false;\n-  } finally {\n-    setLoading(false);\n-  }\n-}\n-\n-elements.form.addEventListener('submit', (event) => {\n-  event.preventDefault();\n-  state.category = elements.category.value;\n-  loadProducts(1);\n-});\n-elements.reset.addEventListener('click', () => {\n-  elements.category.value = 'all';\n-  state.category = 'all';\n-  loadProducts(1);\n-});\n-elements.previous.addEventListener('click', () => loadProducts(state.page - 1));\n-elements.next.addEventListener('click', () => loadProducts(state.page + 1));\n-loadProducts();\n-\n+    if (state.category !== 'all') query.set('category', state.category);\n+    const response = await fetch(`/api/products?${query}`);\n+    if (!response.ok) throw new Error(`请求失败（${response.status}）`);\n+    renderProducts(await response.json());\n+  } catch (error) {\n+    elements.error.textContent = `暂时无法读取商品：${error.message}`;\n+    elements.error.hidden = false;\n+  } finally {\n+    setLoading(false);\n+  }\n+}\n+\n+elements.form.addEventListener('submit', (event) => {\n+  event.preventDefault();\n+  state.category = elements.category.value;\n+  loadProducts(1);\n+});\n+elements.reset.addEventListener('click', () => {\n+  elements.category.value = 'all';\n+  state.category = 'all';\n+  loadProducts(1);\n+});\n+elements.previous.addEventListener('click', () => loadProducts(state.page - 1));\n+elements.next.addEventListener('click', () => loadProducts(state.page + 1));\n+loadProducts();",
+        "explanation": "模型返回完整 app.js 候选，修复结论由独立浏览器验收确定。",
+        "source": "openjiuwen-model"
+      },
+      "syntax": {
+        "passed": true,
+        "checked": true,
+        "error": null
+      },
+      "validation": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "全部商品：首屏记录与分页边界",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "全部商品：第二页记录",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "办公分类：第一页及精确总数",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "办公分类：翻页后保留筛选条件",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "办公分类：第三页尾页及下一页边界",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "办公分类：返回上一页仍保留筛选",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "数码分类：第二页及尾页边界",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "家居分类：第二页及尾页边界",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "分类切换：从第二页回到新分类第一页",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "无匹配分类：空态及禁用分页",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "重置筛选：恢复全部商品第一页",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          },
+          {
+            "name": "刷新页面：恢复默认分类及数据",
+            "passed": true,
+            "kind": "pass",
+            "code": "",
+            "detail": "与独立冻结数据集一致"
+          }
+        ],
+        "screenshots": [
+          {
+            "name": "office-page-2",
+            "available": true,
+            "file": "artifacts/after-1-office-page-2.png"
+          },
+          {
+            "name": "category-switch",
+            "available": true,
+            "file": "artifacts/after-1-category-switch.png"
+          },
+          {
+            "name": "reset-all",
+            "available": true,
+            "file": "artifacts/after-1-reset-all.png"
+          }
+        ]
+      },
+      "publicValidationPassed": true,
+      "error": null,
+      "startedAt": "2026-12-04T01:48:14.351Z",
+      "finishedAt": "2026-12-04T01:48:53.525Z",
+      "durationMs": 39174
+    }
+  ],
+  "heldoutDataset": {
+    "seed": "54da4f8db89f39c2d7cf3efb16fdca0a",
+    "sha256": "7193005a9763e8723d32dcace3c36b471450604dc068c9cdb5709b0504f32f90",
+    "records": 26
+  },
+  "modelInfo": {
+    "name": "qwen3.6-35b-a3b-iq4",
+    "maxTokens": 4096,
+    "timeoutSeconds": 240,
+    "disableThinking": true,
+    "temperature": 0,
+    "topP": 1,
+    "outputFormat": "javascript",
+    "source": "institution-provided"
+  },
+  "integrity": {
+    "protectedFilesUnchanged": true,
+    "protectedFileCount": 26,
+    "baselineScriptHash": "0fec1bbbbc18fe15de80ae5f0298df53a7e23b162a70e61400b6a8f566db163e",
+    "patchedScriptHash": "b0e4241d4db2e7ea5150001f818aa9ee77545750154292e1f0dd3f27011b8ad9"
+  },
+  "patch": {
+    "diff": "--- a/app.js\n+++ b/app.js\n@@ -60,26 +60,25 @@\n-    if (page === 1 && state.category !== 'all') query.set('category', state.category);\n-    const response = await fetch(`/api/products?${query}`);\n-    if (!response.ok) throw new Error(`请求失败（${response.status}）`);\n-    renderProducts(await response.json());\n-  } catch (error) {\n-    elements.error.textContent = `暂时无法读取商品：${error.message}`;\n-    elements.error.hidden = false;\n-  } finally {\n-    setLoading(false);\n-  }\n-}\n-\n-elements.form.addEventListener('submit', (event) => {\n-  event.preventDefault();\n-  state.category = elements.category.value;\n-  loadProducts(1);\n-});\n-elements.reset.addEventListener('click', () => {\n-  elements.category.value = 'all';\n-  state.category = 'all';\n-  loadProducts(1);\n-});\n-elements.previous.addEventListener('click', () => loadProducts(state.page - 1));\n-elements.next.addEventListener('click', () => loadProducts(state.page + 1));\n-loadProducts();\n-\n+    if (state.category !== 'all') query.set('category', state.category);\n+    const response = await fetch(`/api/products?${query}`);\n+    if (!response.ok) throw new Error(`请求失败（${response.status}）`);\n+    renderProducts(await response.json());\n+  } catch (error) {\n+    elements.error.textContent = `暂时无法读取商品：${error.message}`;\n+    elements.error.hidden = false;\n+  } finally {\n+    setLoading(false);\n+  }\n+}\n+\n+elements.form.addEventListener('submit', (event) => {\n+  event.preventDefault();\n+  state.category = elements.category.value;\n+  loadProducts(1);\n+});\n+elements.reset.addEventListener('click', () => {\n+  elements.category.value = 'all';\n+  state.category = 'all';\n+  loadProducts(1);\n+});\n+elements.previous.addEventListener('click', () => loadProducts(state.page - 1));\n+elements.next.addEventListener('click', () => loadProducts(state.page + 1));\n+loadProducts();",
+    "explanation": "模型返回完整 app.js 候选，修复结论由独立浏览器验收确定。",
+    "source": "openjiuwen-model"
+  },
+  "completeAcceptance": true,
+  "modelRepairAccepted": true,
+  "resultLabel": "模型候选通过本次独立验收"
+}

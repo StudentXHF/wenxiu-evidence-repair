@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-04",
+  "model": "qwen3.6-35b-a3b-iq4",
+  "profile": "机房 Qwen3.6-35B-A3B-IQ4（直连）",
+  "configuration": {
+    "temperature": 0,
+    "topP": 1,
+    "maxTokens": 4096,
+    "timeoutSeconds": 240,
+    "disableThinking": true,
+    "outputFormat": "javascript",
+    "attemptsPerTask": 3
+  },
+  "modelCalls": 5,
+  "validation": {
+    "tasks": 3,
+    "passed": 3,
+    "distinctScenarios": 3
+  },
+  "recording": {
+    "tasks": 2,
+    "passed": 2
+  },
+  "negativeControl": {
+    "tasks": 1,
+    "expectedRejections": 1,
+    "modelCalls": 0
+  },
+  "limitations": "小样本、三个合成库存缺陷；不代表任意真实仓库成功率。固定验证与录屏重复任务分开列出；旧历史记录不纳入本批次分母。",
+  "runs": [
+    {
+      "id": "20261204012441125-cd7004",
+      "caseId": "inventory-filter-pagination",
+      "caseTitle": "库存列表：筛选后翻页条件丢失",
+      "mode": "model",
+      "status": "passed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:24:41.125Z",
+      "finishedAt": "2026-12-04T01:26:10.662Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "fixed-configuration-validation",
+      "modelInfo": {
+        "name": "qwen3.6-35b-a3b-iq4",
+        "maxTokens": 4096,
+        "timeoutSeconds": 240,
+        "disableThinking": true,
+        "temperature": 0,
+        "topP": 1,
+        "outputFormat": "javascript",
+        "source": "institution-provided"
+      },
+      "attempts": 1,
+      "baseline": {
+        "passed": 8,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": true,
+      "expectedRejection": false
+    },
+    {
+      "id": "20261204013633715-f915b8",
+      "caseId": "inventory-reset-state",
+      "caseTitle": "库存列表：重置筛选后列表未恢复",
+      "mode": "model",
+      "status": "passed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:36:33.715Z",
+      "finishedAt": "2026-12-04T01:37:44.361Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "fixed-configuration-validation",
+      "modelInfo": {
+        "name": "qwen3.6-35b-a3b-iq4",
+        "maxTokens": 4096,
+        "timeoutSeconds": 240,
+        "disableThinking": true,
+        "temperature": 0,
+        "topP": 1,
+        "outputFormat": "javascript",
+        "source": "institution-provided"
+      },
+      "attempts": 1,
+      "baseline": {
+        "passed": 11,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": true,
+      "expectedRejection": false
+    },
+    {
+      "id": "20261204014007639-adc5b5",
+      "caseId": "inventory-category-switch",
+      "caseTitle": "库存列表：切换分类后仍停留在第二页",
+      "mode": "model",
+      "status": "passed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:40:07.639Z",
+      "finishedAt": "2026-12-04T01:41:20.588Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "fixed-configuration-validation",
+      "modelInfo": {
+        "name": "qwen3.6-35b-a3b-iq4",
+        "maxTokens": 4096,
+        "timeoutSeconds": 240,
+        "disableThinking": true,
+        "temperature": 0,
+        "topP": 1,
+        "outputFormat": "javascript",
+        "source": "institution-provided"
+      },
+      "attempts": 1,
+      "baseline": {
+        "passed": 11,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": true,
+      "expectedRejection": false
+    },
+    {
+      "id": "20261204014804943-f140e8",
+      "caseId": "inventory-filter-pagination",
+      "caseTitle": "库存列表：筛选后翻页条件丢失",
+      "mode": "model",
+      "status": "passed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:48:04.943Z",
+      "finishedAt": "2026-12-04T01:49:02.424Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "continuous-recording",
+      "modelInfo": {
+        "name": "qwen3.6-35b-a3b-iq4",
+        "maxTokens": 4096,
+        "timeoutSeconds": 240,
+        "disableThinking": true,
+        "temperature": 0,
+        "topP": 1,
+        "outputFormat": "javascript",
+        "source": "institution-provided"
+      },
+      "attempts": 1,
+      "baseline": {
+        "passed": 8,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": true,
+      "expectedRejection": false
+    },
+    {
+      "id": "20261204014927843-015b3c",
+      "caseId": "inventory-reset-state",
+      "caseTitle": "库存列表：重置筛选后列表未恢复",
+      "mode": "model",
+      "status": "passed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:49:27.843Z",
+      "finishedAt": "2026-12-04T01:50:34.206Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "continuous-recording",
+      "modelInfo": {
+        "name": "qwen3.6-35b-a3b-iq4",
+        "maxTokens": 4096,
+        "timeoutSeconds": 240,
+        "disableThinking": true,
+        "temperature": 0,
+        "topP": 1,
+        "outputFormat": "javascript",
+        "source": "institution-provided"
+      },
+      "attempts": 1,
+      "baseline": {
+        "passed": 11,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": true,
+      "expectedRejection": false
+    },
+    {
+      "id": "20261204015058447-71a95b",
+      "caseId": "inventory-filter-pagination",
+      "caseTitle": "库存列表：筛选后翻页条件丢失",
+      "mode": "negative-control",
+      "status": "failed",
+      "finalized": true,
+      "startedAt": "2026-12-04T01:50:58.447Z",
+      "finishedAt": "2026-12-04T01:51:26.257Z",
+      "modelName": null,
+      "sampling": null,
+      "outputFormat": null,
+      "group": "continuous-recording",
+      "modelInfo": null,
+      "attempts": 1,
+      "baseline": {
+        "passed": 8,
+        "total": 12
+      },
+      "public": {
+        "passed": 12,
+        "total": 12
+      },
+      "hidden": {
+        "passed": 1,
+        "total": 12
+      },
+      "protectedFilesUnchanged": true,
+      "acceptancePassed": false,
+      "expectedRejection": true
+    }
+  ]
+}

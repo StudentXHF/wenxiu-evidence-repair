@@ -2,7 +2,7 @@
 
 问修提取的独立验收组件，零运行时依赖。用于判断智能体候选是否同时通过公开检查、未见数据检查与受保护文件完整性检查。
 
-当前状态：本地实现并接入问修核心执行链，尚未发布 Agentic Hub，尚无社区合并记录。
+当前状态：已实现并接入问修核心执行链，随 [个人源码仓](https://github.com/StudentXHF/wenxiu-evidence-repair) 以 MIT 许可公开。已提交 [agent-core feature 提案 #3378](https://github.com/openJiuwen-ai/agent-core/issues/3378)，状态为 open；未发布 Agentic Hub，尚无上游代码合并或提案采纳记录。
 
 ## 使用
 
