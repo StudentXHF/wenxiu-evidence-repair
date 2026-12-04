@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>问修 · 可验证的 Web 故障修复</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H4v16h16v-6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+  </svg>
+
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="问修首页"><span class="brand-mark">问<span>✓</span></span><span>问修<small>WENXIU</small></span></a>
+    <div class="workspace-tag"><span class="signal"></span> 本地验证工作台</div>
+    <nav aria-label="主导航"><a class="nav-link active" href="#workbench"><svg><use href="#i-grid"/></svg>修复工作台<span>01</span></a><a class="nav-link" href="#evidence"><svg><use href="#i-shield"/></svg>验证证据</a><a class="nav-link" href="#patch-section"><svg><use href="#i-code"/></svg>代码补丁</a></nav>
+    <div class="history-heading"><span>运行记录</span><button id="refresh-history" class="icon-button" type="button" aria-label="刷新运行记录">↻</button></div>
+    <div id="history-list" class="history-list"><p class="sidebar-empty">尚无运行记录。<br>从一个真实问题开始。</p></div>
+    <div class="sidebar-foot"><span class="foot-dot"></span><div>openJiuwen 智能体创新大赛<small>Coding · 从问题到验证</small></div></div>
+  </aside>
+
+  <main id="workbench">
+    <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>Web 故障修复</strong></div><span id="connection-status" class="connection-status"><span class="dot"></span>正在连接本地服务</span></header>
+    <div class="content">
+      <section class="hero">
+        <div><p class="eyebrow">REPRODUCE. REPAIR. VERIFY.</p><h1>让每一次修复，<br>都有可核验的证据<span>。</span></h1><p class="hero-description">从一句故障描述出发，在浏览器中复现问题，<br class="desktop-break">用独立测试验证补丁，让结果可追溯、可复查。</p></div>
+        <div class="hero-note"><svg><use href="#i-shield"/></svg><span>以证据交付<small>浏览器截图 · 修复差异 · 回归结果</small></span></div>
+      </section>
+
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <div class="workspace-grid">
+        <section class="card request-card" aria-labelledby="request-title">
+          <div class="card-header"><div><p class="section-kicker">01 / 描述问题</p><h2 id="request-title">创建修复任务</h2></div><span class="number-chip">INPUT</span></div>
+          <form id="run-form">
+            <label for="case-select">验证场景</label><select id="case-select" name="caseId" required disabled><option value="">正在加载场景…</option></select><p id="case-description" class="field-hint">每个场景包含可复现的应用与独立验收检查。</p>
+            <label for="description">发生了什么？<span class="label-aside">用业务语言描述</span></label><textarea id="description" name="description" rows="4" minlength="5" maxlength="3000" required>库存列表筛选“办公”后，第一页结果正确；点击下一页，筛选条件丢失，出现了其他分类的商品。请修复这个问题，并验证筛选与分页都能正常工作。</textarea>
+            <fieldset class="mode-fieldset"><legend>执行方式</legend>
+              <label class="mode-option"><input type="radio" name="mode" value="reference" checked><span><strong>流程验证</strong><small>使用参考补丁，不调用模型</small></span><span class="mode-tag">可复现</span></label>
+              <label class="mode-option"><input type="radio" name="mode" value="negative-control"><span><strong>过拟合反例</strong><small>应用记住公开数据的补丁，检查隐藏验收能否识别</small></span><span class="mode-tag">0 模型调用</span></label>
+              <label class="mode-option" id="model-option"><input id="model-mode" type="radio" name="mode" value="model" disabled><span><strong>openJiuwen 智能修复</strong><small id="model-hint">正在检查模型配置…</small></span></label>
+            </fieldset>
+            <p class="model-policy">模型模式仅接入已确认免费的服务、本地模型或教研室提供的接口。</p>
+            <p id="model-budget" class="model-budget" role="status">正在读取本机调用额度…</p>
+            <div id="mode-note" class="mode-note">当前模式用于验证复现、补丁应用与回归流程；参考补丁不是模型自主生成的结果。</div>
+            <button id="start-button" class="primary-button" type="submit" disabled><span>开始验证</span><svg><use href="#i-arrow"/></svg></button>
+          </form>
+        </section>
+
+        <section class="card execution-card" aria-labelledby="execution-title">
+          <div class="card-header"><div><p class="section-kicker">02 / 执行过程</p><h2 id="execution-title">每一步，都留下依据</h2></div><span id="run-status" class="status-badge neutral" role="status" aria-live="polite">尚未运行</span></div>
+          <div class="run-context"><span id="run-case-title" class="run-case-title">尚未选择运行记录</span><span id="run-mode-label">等待创建任务</span><code id="run-id">—</code></div>
+          <ol id="step-list" class="step-list">
+            <li class="step pending"><span class="step-marker">1</span><div><h3>浏览器复现</h3><p>记录修复前的真实行为与失败检查。</p></div></li>
+            <li class="step pending"><span class="step-marker">2</span><div><h3>分析与修复</h3><p>根据执行方式生成或应用补丁。</p></div></li>
+            <li class="step pending"><span class="step-marker">3</span><div><h3>独立回归验证</h3><p>使用受保护的检查验证业务行为。</p></div></li>
+            <li class="step pending"><span class="step-marker">4</span><div><h3>交付验证证据</h3><p>汇总检查结果、截图与代码差异。</p></div></li>
+          </ol>
+          <div class="run-summary"><span class="summary-label">运行结论</span><p id="run-summary">提交任务后，这里展示实际执行结果。</p><p id="run-error" class="run-error" hidden></p></div>
+          <a id="fixture-link" class="text-link" target="_blank" rel="noopener noreferrer" hidden>打开本次应用 <svg><use href="#i-link"/></svg></a>
+          <div id="report-actions" class="report-actions" aria-label="本次运行证据报告" hidden><a id="html-report-link" class="report-link" target="_blank" rel="noopener noreferrer" hidden>打开证据报告 <svg><use href="#i-link"/></svg></a><a id="json-report-link" class="report-link secondary" download hidden>下载 JSON</a></div>
+        </section>
+      </div>
+
+      <section id="attempts-section" class="card attempts-section" aria-labelledby="attempts-title" hidden><div class="card-header"><div><p class="section-kicker">模型候选 / 公开反馈</p><h2 id="attempts-title">逐轮候选，逐轮留证</h2></div><span id="attempts-count" class="number-chip">尚无轮次</span></div><p class="attempts-note">最多 3 轮候选，每轮单独保留公开检查与修复说明。只有公开反馈用于下一轮；隐藏数据仅用于最终复验。</p><div id="attempts-list" class="attempts-list"></div></section>
+
+      <section id="evidence" class="evidence-section" aria-labelledby="evidence-title">
+        <div class="section-heading"><div><p class="section-kicker">03 / 证据对照</p><h2 id="evidence-title">问题如何出现，补丁是否有效</h2></div><span id="integrity-badge" class="integrity-badge neutral"><svg><use href="#i-shield"/></svg><span>测试完整性待验证</span></span></div>
+        <div class="evidence-grid"><article class="card evidence-card"><div class="evidence-card-heading"><span class="evidence-label">BEFORE</span><h3>公开数据 · 原始应用</h3><span id="baseline-count" class="check-count">等待复现</span></div><div id="baseline-checks" class="checks"><p class="empty-copy">尚未执行。实际检查结果将在这里显示。</p></div><div id="baseline-screenshots" class="screenshots"></div></article><article class="card evidence-card"><div class="evidence-card-heading"><span class="evidence-label after">AFTER</span><h3>公开数据 · 补丁后</h3><span id="validation-count" class="check-count">等待验证</span></div><div id="validation-checks" class="checks"><p class="empty-copy">尚未执行。只有实际通过的检查才会标为成功。</p></div><div id="validation-screenshots" class="screenshots"></div></article></div>
+        <article class="card evidence-card heldout-card" aria-labelledby="heldout-title"><div class="evidence-card-heading"><span class="evidence-label heldout">HELD-OUT</span><h3 id="heldout-title">隐藏数据复验</h3><span id="heldout-count" class="check-count">等待复验</span></div><p id="heldout-note" class="heldout-note">额外数据的检查单独展示，不计入上方基础验收；执行来源与实际结果分别记录。</p><div id="heldout-checks" class="checks"><p class="empty-copy">尚未执行隐藏数据复验。</p></div><div id="heldout-screenshots" class="screenshots"></div></article>
+      </section>
+
+      <section id="patch-section" class="card patch-card" aria-labelledby="patch-title"><div class="card-header"><div><p class="section-kicker">04 / 修复交付</p><h2 id="patch-title">可审阅的代码差异</h2></div><span id="patch-origin" class="number-chip">DIFF</span></div><p id="patch-explanation" class="patch-explanation">补丁产生后，展示本次修改及其说明。</p><pre id="patch-code" class="patch-code" aria-label="代码补丁" hidden></pre><div id="patch-empty" class="patch-empty"><svg><use href="#i-code"/></svg><span>尚无补丁<small>所有修改均以本次运行的实际差异为准。</small></span></div></section>
+      <footer class="main-footer"><span>问修 · 可验证的 Web 故障修复</span><span>先复现，再修复，最后证明。</span></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "title": "问修 · 可验证的 Web 故障修复",
+  "subtitle": "实际运行证据回放；结论范围以本次检查为准",
+  "voice": "Microsoft Huihui Desktop",
+  "speechRate": 0,
+  "scenes": [
+    {
+      "title": "请替换为实际演示场景标题",
+      "kicker": "01 / 实际证据",
+      "points": [
+        "请根据真实运行报告填写观察结果。",
+        "请明确本段是模型候选、人工参考还是过拟合反例。",
+        "公开验收通过不等于完整修复通过。"
+      ],
+      "narration": "此文件仅展示清单格式。制作演示前，请替换为实际运行证据和经过核对的旁白，不要把占位内容作为参赛结论。",
+      "sourceLabel": "格式示例，非运行证据；填写后可加 image 字段指向实际 PNG",
+      "holdSeconds": 1
+    }
+  ]
+}

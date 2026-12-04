@@ -1,0 +1,8 @@
+runs/
+.venv/
+.env
+.local/
+*.local.json
+__pycache__/
+*.log
+node_modules/

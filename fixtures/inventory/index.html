@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>仓序 · 商品库存</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="应用导航">
+    <a class="brand" href="/" aria-label="仓序首页"><span class="brand-icon">仓</span> 仓序 <small>INVENTORY</small></a>
+    <div class="workspace">演示工作空间 <span>DEMO</span></div>
+    <div class="nav-heading">工作台</div>
+    <a class="nav-item active" href="/" aria-current="page"><span>▦</span> 商品库存 <b>26</b></a>
+    <div class="sidebar-footer"><span class="avatar">林</span><div>林晓 · 仓库管理员<small>本地演示数据</small></div></div>
+  </aside>
+  <main id="inventory-app" data-loading="true">
+    <header class="topbar"><div>工作台 <span>/</span> 商品库存</div><span class="environment"><i></i> 本地演示环境</span></header>
+    <section class="content">
+      <div class="page-heading"><div><div class="eyebrow">OPERATIONS / INVENTORY</div><h1>商品库存</h1><p>查看商品分类、可用库存与当前售价。</p></div><span class="date-badge">库存快照 · 演示数据</span></div>
+      <div class="metrics" aria-label="库存概览"><div class="metric"><span>商品总数</span><strong>26 <small>款</small></strong><p>覆盖 3 个商品分类</p></div><div class="metric"><span>库存状态</span><strong class="healthy">正常</strong><p>所有商品均有可用库存</p></div><div class="metric"><span>数据来源</span><strong class="small-value">本地商品库</strong><p>独立、可重复的业务场景</p></div></div>
+      <section class="inventory-panel" aria-label="库存商品列表">
+        <div class="panel-heading"><h2>全部商品</h2><span class="panel-note">每页显示 5 条</span></div>
+        <form id="filter-form" class="filters">
+          <div class="field"><label for="category">商品分类</label><select id="category" name="category"><option value="all">全部</option><option value="office">办公</option><option value="digital">数码</option><option value="home">家居</option><option value="archived">已停产</option></select></div>
+          <button id="apply-filter" class="primary" type="submit">应用筛选</button>
+          <button id="reset-filter" class="secondary" type="button">重置筛选</button>
+          <span id="result-summary" role="status" aria-live="polite">正在读取商品…</span>
+        </form>
+        <div id="error-message" role="alert" hidden></div>
+        <div class="table-wrap"><table id="product-table"><thead><tr><th scope="col">商品名称</th><th scope="col">商品编号</th><th scope="col">商品分类</th><th scope="col">可用库存</th><th scope="col">售价</th><th scope="col">状态</th></tr></thead><tbody></tbody></table><div id="empty-state" hidden><div>◇</div><strong>暂无符合条件的商品</strong><p>请调整分类，或重置筛选查看全部商品。</p></div></div>
+        <footer class="pagination"><span id="page-indicator">第 1 页 / 共 1 页</span><div><button id="previous-page" class="secondary" type="button" disabled>上一页</button><button id="next-page" class="secondary" type="button" disabled>下一页</button></div></footer>
+      </section>
+      <p class="footnote">仓序是用于验证软件修复效果的示例应用。所有商品、价格和库存均为模拟数据。</p>
+    </section>
+  </main>
+</body>
+</html>

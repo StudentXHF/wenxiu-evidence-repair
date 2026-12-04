@@ -1,0 +1,10 @@
+{
+  "name": "@wenxiu/evidence-gate",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": "./index.mjs",
+  "bin": {"wenxiu-evidence-gate": "./cli.mjs"},
+  "engines": {"node": ">=20"},
+  "description": "A pure acceptance gate for public/held-out agent verification evidence"
+}

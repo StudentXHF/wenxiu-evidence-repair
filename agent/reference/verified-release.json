@@ -1,0 +1,27 @@
+{
+  "verified_on": "2026-10-22",
+  "package": "openjiuwen",
+  "version": "0.1.19.post2",
+  "requires_python": ">=3.11,<3.14",
+  "metadata_url": "https://pypi.org/pypi/openjiuwen/0.1.19.post2/json",
+  "wheel_url": "https://files.pythonhosted.org/packages/d0/c2/231f8ac5967ffa31b04fd216a1c6ecd5b8e65fac351412e77f6744a9bdf3/openjiuwen-0.1.19.post2-py3-none-any.whl",
+  "wheel_sha256": "79397b169c623ba29ec2df5dc8fc7cc83913dd70dd5d25b60c6e8b338a904319",
+  "verified_api": [
+    "openjiuwen.core.single_agent.AgentCard",
+    "openjiuwen.core.single_agent.ReActAgent",
+    "openjiuwen.core.single_agent.ReActAgentConfig",
+    "openjiuwen.core.foundation.llm.ModelClientConfig",
+    "openjiuwen.core.foundation.llm.ModelRequestConfig",
+    "ReActAgent.configure(config)",
+    "await ReActAgent.invoke({'query': json_string}) -> {'output': str, 'result_type': 'answer'}"
+  ],
+  "offline_runtime_check": {
+    "sdk": "0.1.19.post2",
+    "agent": "ReActAgent",
+    "configured": true,
+    "model_constructed": true,
+    "network_allowed": false,
+    "inference_invoked": false
+  },
+  "evidence": "Downloaded wheel SHA256 equals official PyPI metadata; inspected the release source files directly and instantiated the installed Agent and Model with dummy credentials under a blocked socket connection. This is API/runtime verification, not a successful live-model invocation."
+}

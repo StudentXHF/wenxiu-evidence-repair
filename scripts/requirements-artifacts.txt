@@ -1,0 +1,8 @@
+# Optional PDF/video authoring tools; not required to run the workbench.
+# Versions verified in the Codex bundled runtime on 2026-10-22.
+Pillow==12.3.0
+reportlab==4.4.9
+# Also required outside pip: Windows Microsoft YaHei (msyh.ttc).
+# Video additionally requires ffmpeg/ffprobe on PATH and the Windows
+# System.Speech voice Microsoft Huihui Desktop (or another installed voice
+# explicitly selected in the reviewed video manifest).
