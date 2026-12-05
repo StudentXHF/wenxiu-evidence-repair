@@ -84,8 +84,15 @@
   ],
   "engineeringTests": {
     "node": 101,
-    "packaging": 2,
+    "packaging": 3,
     "allPassed": true
   },
-  "scope": "Public clone deployment and reference/control checks on current Windows machine, not new model generation."
+  "scope": "Public clone deployment and reference/control checks on current Windows machine, not new model generation.",
+  "encodingRegression": {
+    "reproducedBeforeFix": true,
+    "defaultLocale": "cp936",
+    "PYTHONUTF8": 0,
+    "regressionTestPassed": true,
+    "actualFinalPackagingPassed": true
+  }
 }

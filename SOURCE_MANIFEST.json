@@ -106,13 +106,13 @@
   },
   {
     "file": "docs/evidence/README.md",
-    "bytes": 1043,
-    "sha256": "01e83299a2cac8b13efff407257f7c64a037aa3e202fc971ca349dba5a395e60"
+    "bytes": 1139,
+    "sha256": "1ebdb22bc85de352abc3e92f9f715696f6fd922b2130960e5432888b23c18ff5"
   },
   {
     "file": "docs/evidence/release-check-20261205.json",
-    "bytes": 3014,
-    "sha256": "43f7170e692132de79a9d5390eadbae6e8440062ecf6ce8717632860d5891ba1"
+    "bytes": 3209,
+    "sha256": "c885470352d24970599d3ed51e3568868fbb75a1907de5d469e06b964c037874"
   },
   {
     "file": "docs/evidence/soak-20261204.json",
@@ -126,8 +126,8 @@
   },
   {
     "file": "docs/semifinal/deployment.md",
-    "bytes": 4305,
-    "sha256": "8e6b151f5418372b4f3031136a27178892131d9bb62ced8abe75fcb2ae2616d7"
+    "bytes": 4545,
+    "sha256": "7724fd58832daf127bc9ff7f4f3a03d2c072f3c552a60b077599718abde05869"
   },
   {
     "file": "docs/semifinal/ecosystem_report.md",
@@ -271,8 +271,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 22148,
-    "sha256": "b1ebdaa107f147f9cc7efca34fcea33ace0ca241a6f94746cc5fce2e8b866f3b"
+    "bytes": 22408,
+    "sha256": "9fb2796ab4b53e6d252a9e7ab8c52f838bf9439b779507cfc62888af38e6935c"
   },
   {
     "file": "reference/app.fixed.js",
@@ -326,8 +326,8 @@
   },
   {
     "file": "scripts/package_semifinal.py",
-    "bytes": 6583,
-    "sha256": "4c29384d356dd4038c331bfec5e4775e3df53daeebf2d4ea0f2bb22db6150dac"
+    "bytes": 6601,
+    "sha256": "9e5574671cfecf04885e6fbf2421112138557692a1a99b42fbdf0deebe7505bb"
   },
   {
     "file": "scripts/package_submission.py",
@@ -361,8 +361,8 @@
   },
   {
     "file": "scripts/test_package_semifinal.py",
-    "bytes": 2963,
-    "sha256": "1fa27395ef906625a245571525c5f10acb09c5c569e42af94cd966528ed9d0b9"
+    "bytes": 4029,
+    "sha256": "e93ec1a8a8bacf3ed70986de296f4feae4c37d97dccc68c7fb51e0cbdf45f61b"
   },
   {
     "file": "scripts/verify-reference.mjs",

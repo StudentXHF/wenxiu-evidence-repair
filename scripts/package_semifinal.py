@@ -94,7 +94,7 @@ def main():
             raise SystemExit('Final package refused: repository URL must appear in the delivered README; current model evidence and required media must exist.')
         video = DOCS / 'demo/demo_video.mp4'
         probe = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(video)],
-                               check=True, capture_output=True, text=True)
+                               check=True, capture_output=True, text=True, encoding='utf-8')
         media = json.loads(probe.stdout)
         visual = next(x for x in media['streams'] if x['codec_type'] == 'video')
         if video.stat().st_size > 500_000_000 or float(media['format']['duration']) > 300 or visual['width'] < 1920 or visual['height'] < 1080:

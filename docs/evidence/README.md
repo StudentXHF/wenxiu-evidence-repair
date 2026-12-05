@@ -6,4 +6,4 @@ report.json为脱敏宿主报告，含逐轮候选、检查与差异，不含服
 
 soak-20261204.json是30分钟HTTP连续观测，180采样、0错误，最大间隔10.16秒。HTTP存活不替代模型修复效果。
 
-发布前Node完整测试101项通过，另有scripts/test_package_semifinal.py两项检查包内README仓库地址。Python桥接46项和SDK工具3项有独立工程记录，不计为模型任务。
+发布前Node完整测试101项通过。scripts/test_package_semifinal.py现有三项检查，覆盖包内README仓库地址和非UTF-8默认编码下的媒体信息读取；新增编码回归于2026-12-05验证。Python桥接46项和SDK工具3项有独立工程记录，不计为模型任务。
