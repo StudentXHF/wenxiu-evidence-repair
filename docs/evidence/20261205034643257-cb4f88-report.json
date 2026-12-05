@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "20261205034643257-cb4f88",
+  "caseId": "inventory-category-switch",
+  "caseTitle": "库存列表：切换分类后仍停留在第二页",
+  "mode": "reference",
+  "status": "passed",
+  "source": "developer-reference",
+  "startedAt": "2026-12-05T03:46:43.257Z",
+  "finishedAt": "2026-12-05T03:47:09.922Z",
+  "description": "选择“办公”并翻到第二页，再切换为“数码”并应用筛选，页面没有回到新分类的第一页。请修复分类切换行为并保持翻页和重置正常。",
+  "summary": "参考补丁通过公开及隐藏数据验收；尚非模型自动修复成绩。",
+  "error": null,
+  "expectedRejection": false,
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "创建独立工作副本",
+      "status": "passed",
+      "detail": "建立公开及隐藏数据工作副本；只允许替换 app.js，隐藏数据不进入模型上下文。"
+    },
+    {
+      "id": "reproduce",
+      "title": "浏览器复现故障",
+      "status": "passed",
+      "detail": "1 项目标检查均复现了当前场景的记录错误，11 项非故障控制检查全部通过。截图和观察结果已保存。"
+    },
+    {
+      "id": "repair",
+      "title": "生成并检查补丁",
+      "status": "passed",
+      "detail": "第 1 轮候选语法通过，已应用到公开工作副本。"
+    },
+    {
+      "id": "validate",
+      "title": "运行公开数据验收",
+      "status": "passed",
+      "detail": "第 1 轮：12/12 项公开检查通过。"
+    },
+    {
+      "id": "heldout",
+      "title": "使用未见数据复验",
+      "status": "passed",
+      "detail": "12/12 项隐藏数据检查通过；该结果不会反馈模型。"
+    },
+    {
+      "id": "seal",
+      "title": "封存修复证据",
+      "status": "passed",
+      "detail": "测试、数据基准及受保护文件 SHA-256 已核对。"
+    }
+  ],
+  "baseline": {
+    "passed": false,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": false,
+        "kind": "assertion",
+        "code": "PRODUCT_RECORD_MISMATCH",
+        "detail": "商品记录不匹配：期望 [\"SP-1001\",\"SP-1005\",\"SP-1009\",\"SP-1013\",\"SP-1017\"]，实际 [\"SP-1021\",\"SP-1024\",\"SP-1026\"]",
+        "evidence": {
+          "expectedIds": [
+            "SP-1001",
+            "SP-1005",
+            "SP-1009",
+            "SP-1013",
+            "SP-1017"
+          ],
+          "actualIds": [
+            "SP-1021",
+            "SP-1024",
+            "SP-1026"
+          ]
+        }
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/before-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/before-category-switch.png"
+      },
+      {
+        "name": "failure-09",
+        "available": true,
+        "file": "artifacts/before-failure-09.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/before-reset-all.png"
+      }
+    ]
+  },
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/after-1-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/after-1-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/after-1-reset-all.png"
+      }
+    ]
+  },
+  "heldout": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass",
+        "code": "",
+        "detail": "与独立冻结数据集一致"
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "office-page-2",
+        "available": true,
+        "file": "artifacts/heldout-office-page-2.png"
+      },
+      {
+        "name": "category-switch",
+        "available": true,
+        "file": "artifacts/heldout-category-switch.png"
+      },
+      {
+        "name": "reset-all",
+        "available": true,
+        "file": "artifacts/heldout-reset-all.png"
+      }
+    ]
+  },
+  "attempts": [],
+  "heldoutDataset": {
+    "seed": "23528eecf96b7e9d86f923833b962844",
+    "sha256": "142a490b33b1ba211223819fa2ed38e3df89ad7ccb60c9cdab3e4c019f58da78",
+    "records": 25
+  },
+  "modelInfo": null,
+  "integrity": {
+    "protectedFilesUnchanged": true,
+    "protectedFileCount": 26,
+    "baselineScriptHash": "19f4538cc105446cef1b2d8c3b5a14269afc8020c91312d0a454668219ffaa04",
+    "patchedScriptHash": "9e4e74e6a8d63eef079b8355f96095ae5d3171f76db43382ac008cc791f35438"
+  },
+  "patch": {
+    "diff": "--- a/app.js\n+++ b/app.js\n@@ -75,1 +75,1 @@\n-  loadProducts(state.page);\r\n+  loadProducts(1);\r",
+    "explanation": "参考补丁由开发者编写：用于验证复现、补丁应用、独立测试及证据存档流程，不属于模型自动修复结果。",
+    "source": "developer-reference"
+  },
+  "completeAcceptance": true,
+  "modelRepairAccepted": false,
+  "resultLabel": "人工参考补丁通过本次验收"
+}

@@ -80,6 +80,26 @@
     "sha256": "be0514862f8f99d95dff12a729bae4dbfc5abee4e05e37da2da873b689625556"
   },
   {
+    "file": "docs/evidence/20261205034546733-63a61b-report.json",
+    "bytes": 13642,
+    "sha256": "e6d04f2a26802d843cb197d1cca1ac7dd7af82e4dbb8a58a16392e170477716b"
+  },
+  {
+    "file": "docs/evidence/20261205034615985-8fa81b-report.json",
+    "bytes": 11999,
+    "sha256": "5216af7e024266b6eee6fd631ab5dbb225f094bdd9e974e7c9c7117f7ad40ad9"
+  },
+  {
+    "file": "docs/evidence/20261205034643257-cb4f88-report.json",
+    "bytes": 11946,
+    "sha256": "baa1d6b642e206415cc0832a8e1967d31c48471a76dd0609120f6f750458cc85"
+  },
+  {
+    "file": "docs/evidence/20261205034710536-c24b71-report.json",
+    "bytes": 27230,
+    "sha256": "cea180b7ccb965d017aa17ef7829c86cd536e5c2f81fd82c770148dfede00bcf"
+  },
+  {
     "file": "docs/evidence/batch-20261204.json",
     "bytes": 7219,
     "sha256": "658b07b39f98b922f4920ed0d7f80b48e4a492f2eaa562f0853cb9959ce90af2"
@@ -88,6 +108,11 @@
     "file": "docs/evidence/README.md",
     "bytes": 1043,
     "sha256": "01e83299a2cac8b13efff407257f7c64a037aa3e202fc971ca349dba5a395e60"
+  },
+  {
+    "file": "docs/evidence/release-check-20261205.json",
+    "bytes": 3014,
+    "sha256": "43f7170e692132de79a9d5390eadbae6e8440062ecf6ce8717632860d5891ba1"
   },
   {
     "file": "docs/evidence/soak-20261204.json",
@@ -101,13 +126,13 @@
   },
   {
     "file": "docs/semifinal/deployment.md",
-    "bytes": 3945,
-    "sha256": "aa747f74c68ff550f1437767df40306304473f0396dd55c767a6eb2734f9f816"
+    "bytes": 4305,
+    "sha256": "8e6b151f5418372b4f3031136a27178892131d9bb62ced8abe75fcb2ae2616d7"
   },
   {
     "file": "docs/semifinal/ecosystem_report.md",
-    "bytes": 2920,
-    "sha256": "d4f0d795fea02a168b831acabfbe129e6a0322599a2505e81476edc02648628d"
+    "bytes": 3313,
+    "sha256": "5b770d794cbd76090787e274341f0299d7d4662e29c42e3dcdf1922c7f6bf9c6"
   },
   {
     "file": "docs/semifinal/README.md",
@@ -135,6 +160,21 @@
     "sha256": "50c4c1c2c66a94bf8b369905aae78d70e708da88734875e13e93263db4fcb3f5"
   },
   {
+    "file": "ecosystem/evidence-gate/examples/accepted.json",
+    "bytes": 4094,
+    "sha256": "2137deea56c6b37d57f81ab3c01018b1c2bda84c520b0677d1d0e63726d74428"
+  },
+  {
+    "file": "ecosystem/evidence-gate/examples/README.md",
+    "bytes": 1977,
+    "sha256": "b05fa4cc86bc55cc16b553d120f460b583ac659ce7a2f197d4abbee66e8e24b1"
+  },
+  {
+    "file": "ecosystem/evidence-gate/examples/rejected-overfit.json",
+    "bytes": 4161,
+    "sha256": "6ed0bc75475ba75aae9c46222253e62f15c53dcee62aeccf8e033664d4e2ef64"
+  },
+  {
     "file": "ecosystem/evidence-gate/index.mjs",
     "bytes": 1985,
     "sha256": "7f71be3e65852c3ae65155a1762b2a7598f74fad13dff3b861aa8741aa4bbb08"
@@ -151,8 +191,8 @@
   },
   {
     "file": "ecosystem/evidence-gate/README.md",
-    "bytes": 3072,
-    "sha256": "1ff571e3f7455065a7a17e1625e01d9edd3322460610dbbbffe3d3c85218dc02"
+    "bytes": 3365,
+    "sha256": "f0f454e020900c9dafb89481b9cf95e896c6fe18c183c9a523a799e836d6ed10"
   },
   {
     "file": "ecosystem/evidence-gate/SKILL.md",
@@ -231,8 +271,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 21422,
-    "sha256": "6d73d3319433245e52497cf2b95e10ef832e73149214582751c0d63797c0e79e"
+    "bytes": 22148,
+    "sha256": "b1ebdaa107f147f9cc7efca34fcea33ace0ca241a6f94746cc5fce2e8b866f3b"
   },
   {
     "file": "reference/app.fixed.js",

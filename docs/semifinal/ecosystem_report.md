@@ -15,6 +15,8 @@
 提供：输入输出契约、CLI、Skill说明、openJiuwen工具适配器、正常及反例测试。
 来源：问修运行链路抽取，2026-12-03接入engine.mjs的实际终态判定。
 
+2026-12-05补充可执行体验输入：`ecosystem/evidence-gate/examples/accepted.json` 与 `rejected-overfit.json`，精简自2026-12-04实际宿主记录，附PowerShell/Bash命令。实际CLI执行分别返回passed=true/退出0、passed=false/退出1。只需Node.js，无需模型密钥、Python或浏览器；示例不计为新模型实验，也不能替代新任务的实际验收。
+
 验收工具只适合可信宿主或独立评审角色；不会授予修复Agent查看隐藏结果的能力，也不能鉴定任意第三方自报JSON是否伪造。
 
 ### 发布状态

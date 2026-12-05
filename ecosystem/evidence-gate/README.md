@@ -18,6 +18,8 @@ const verdict=evaluateAcceptance({
 
 也可将相同 JSON 从 stdin 传给 `node cli.mjs`：通过退出0，未通过退出1，输入错误退出2。输出仅包含布尔结果和固定原因代码，不复制源码、接口、密钥或证据原文。
 
+完整可执行样例见 [examples/README.md](examples/README.md)：提供从真实历史宿主报告精简而来的通过、过拟合拒绝两份输入，以及 PowerShell/Bash 命令。只需 Node.js，不需要模型或浏览器；这些是契约体验样例，不计为新运行成绩。
+
 ## 输入信任边界
 
 调用方必须是独立验收宿主，`requiredChecks` 必须来自预先固定的可信清单，不能由候选智能体决定。公开 `oracleSource=frozen`；未见数据 `oracleSource=provided`。缺项、重复项、未知项、执行异常和不一致的“总体通过”均拒绝。

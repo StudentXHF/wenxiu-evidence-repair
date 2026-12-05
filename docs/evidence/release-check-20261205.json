@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-05",
+  "sourceRepository": "https://github.com/StudentXHF/wenxiu-evidence-repair",
+  "testedSourceCommit": "2fbdb3771b1a49e9966eec5239ce0d27cbf262a7",
+  "setup": [
+    "git clone --depth 1",
+    "npm ci",
+    "npm start with WENXIU_PORT=39335"
+  ],
+  "modelConfigured": false,
+  "modelCalls": 0,
+  "newComputerTested": false,
+  "results": [
+    {
+      "id": "20261205034546733-63a61b",
+      "caseId": "inventory-filter-pagination",
+      "mode": "reference",
+      "status": "passed",
+      "baseline": "8/12",
+      "validation": "12/12",
+      "heldout": "12/12",
+      "protectedFilesUnchanged": true,
+      "expectedRejection": false,
+      "summary": "参考补丁通过公开及隐藏数据验收；尚非模型自动修复成绩。",
+      "error": null,
+      "reportUrl": "/api/runs/20261205034546733-63a61b/report.html"
+    },
+    {
+      "id": "20261205034615985-8fa81b",
+      "caseId": "inventory-reset-state",
+      "mode": "reference",
+      "status": "passed",
+      "baseline": "11/12",
+      "validation": "12/12",
+      "heldout": "12/12",
+      "protectedFilesUnchanged": true,
+      "expectedRejection": false,
+      "summary": "参考补丁通过公开及隐藏数据验收；尚非模型自动修复成绩。",
+      "error": null,
+      "reportUrl": "/api/runs/20261205034615985-8fa81b/report.html"
+    },
+    {
+      "id": "20261205034643257-cb4f88",
+      "caseId": "inventory-category-switch",
+      "mode": "reference",
+      "status": "passed",
+      "baseline": "11/12",
+      "validation": "12/12",
+      "heldout": "12/12",
+      "protectedFilesUnchanged": true,
+      "expectedRejection": false,
+      "summary": "参考补丁通过公开及隐藏数据验收；尚非模型自动修复成绩。",
+      "error": null,
+      "reportUrl": "/api/runs/20261205034643257-cb4f88/report.html"
+    },
+    {
+      "id": "20261205034710536-c24b71",
+      "caseId": "inventory-filter-pagination",
+      "mode": "negative-control",
+      "status": "failed",
+      "baseline": "8/12",
+      "validation": "12/12",
+      "heldout": "1/12",
+      "protectedFilesUnchanged": true,
+      "expectedRejection": true,
+      "summary": "过拟合反例已被拒绝：公开检查通过，隐藏数据揭示错误；这是验收有效性证据，不是模型修复成绩。",
+      "error": null,
+      "reportUrl": "/api/runs/20261205034710536-c24b71/report.html"
+    }
+  ],
+  "componentExamples": [
+    {
+      "file": "accepted.json",
+      "sourceRun": "20261204014804943-f140e8",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "file": "rejected-overfit.json",
+      "sourceRun": "20261204015058447-71a95b",
+      "exitCode": 1,
+      "passed": false
+    }
+  ],
+  "engineeringTests": {
+    "node": 101,
+    "packaging": 2,
+    "allPassed": true
+  },
+  "scope": "Public clone deployment and reference/control checks on current Windows machine, not new model generation."
+}

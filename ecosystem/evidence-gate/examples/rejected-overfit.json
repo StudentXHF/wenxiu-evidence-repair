@@ -1,0 +1,154 @@
+{
+  "requiredChecks": [
+    "全部商品：首屏记录与分页边界",
+    "全部商品：第二页记录",
+    "办公分类：第一页及精确总数",
+    "办公分类：翻页后保留筛选条件",
+    "办公分类：第三页尾页及下一页边界",
+    "办公分类：返回上一页仍保留筛选",
+    "数码分类：第二页及尾页边界",
+    "家居分类：第二页及尾页边界",
+    "分类切换：从第二页回到新分类第一页",
+    "无匹配分类：空态及禁用分页",
+    "重置筛选：恢复全部商品第一页",
+    "刷新页面：恢复默认分类及数据"
+  ],
+  "publicResult": {
+    "passed": true,
+    "oracleSource": "frozen",
+    "oracleSha256": "3de262dad057e1627e0566246ff85b5460b02c5e5d244aac2fec698973916967",
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": true,
+        "kind": "pass"
+      }
+    ]
+  },
+  "heldoutResult": {
+    "passed": false,
+    "oracleSource": "provided",
+    "oracleSha256": "a90f67f6315da752626aab4ae4cbf9d72041d6e3991800c5d42f880110fff74c",
+    "checks": [
+      {
+        "name": "全部商品：首屏记录与分页边界",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "全部商品：第二页记录",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "办公分类：第一页及精确总数",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "办公分类：翻页后保留筛选条件",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "办公分类：第三页尾页及下一页边界",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "办公分类：返回上一页仍保留筛选",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "数码分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "家居分类：第二页及尾页边界",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "分类切换：从第二页回到新分类第一页",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "无匹配分类：空态及禁用分页",
+        "passed": true,
+        "kind": "pass"
+      },
+      {
+        "name": "重置筛选：恢复全部商品第一页",
+        "passed": false,
+        "kind": "assertion"
+      },
+      {
+        "name": "刷新页面：恢复默认分类及数据",
+        "passed": false,
+        "kind": "assertion"
+      }
+    ]
+  },
+  "integrity": {
+    "protectedFilesUnchanged": true,
+    "protectedFileCount": 26
+  }
+}
