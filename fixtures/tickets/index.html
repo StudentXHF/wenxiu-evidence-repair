@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>工单队列 · 运营服务台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        运营服务台
+      </span>
+      <span class="workspace">服务运营</span>
+    </div>
+  </header>
+
+  <main id="ticket-app" class="layout" data-loading="true">
+    <div class="page-heading">
+      <h1>工单队列</h1>
+      <p>按处理状态查看各支持团队的工单。</p>
+    </div>
+
+    <section class="queue" aria-labelledby="queue-title">
+      <div class="queue-header">
+        <h2 id="queue-title">按状态筛选</h2>
+        <div class="filters" role="group" aria-label="工单状态">
+          <button type="button" data-status="all" aria-pressed="true">全部</button>
+          <button type="button" data-status="open" aria-pressed="false">待处理</button>
+          <button type="button" data-status="in-progress" aria-pressed="false">处理中</button>
+          <button type="button" data-status="resolved" aria-pressed="false">已解决</button>
+          <button type="button" data-status="escalated" aria-pressed="false">已升级</button>
+        </div>
+      </div>
+      <div class="queue-status">
+        <p id="ticket-summary" aria-live="polite">正在加载工单…</p>
+        <span id="ticket-loading" role="status">查询中</span>
+      </div>
+      <div class="ticket-table" role="region" aria-label="工单列表" tabindex="0">
+        <table id="ticket-table">
+          <thead>
+            <tr><th scope="col">工单</th><th scope="col">负责团队</th><th scope="col">优先级</th><th scope="col">状态</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="ticket-empty" class="notice" hidden>这个状态下暂无工单。</p>
+      <p id="ticket-error" class="notice error" role="alert" hidden>工单加载失败，请重新选择筛选条件。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -14,6 +14,16 @@ def request():
     return {"task": "筛选后翻页应保留筛选条件", "files": [{"path": "app.js", "content": "const page = 1;"}], "failureEvidence": {"passed": False}}
 
 
+def bundle_request():
+    value = request()
+    value["editablePaths"] = ["app.js", "request-state.js"]
+    value["files"] += [
+        {"path": "request-state.js", "content": "const initial = 1;\r\nconst scope = 'all';\r\n"},
+        {"path": "index.html", "content": "<main>列表</main>"},
+    ]
+    return value
+
+
 class BridgeBoundaryTests(unittest.TestCase):
     def provided_environment(self, url="http://192.168.50.20:3001/v1/chat/completions"):
         return {
@@ -165,6 +175,46 @@ class BridgeBoundaryTests(unittest.TestCase):
         failure = json.loads(process.stderr.decode("utf-8"))
         self.assertIn("WENXIU_MODEL_API_KEY", failure["error"])
         self.assertNotIn("筛选", failure["error"])
+
+
+class BundleRequestBoundaryTests(unittest.TestCase):
+    def test_approved_paths_are_canonicalized_and_html_is_optional(self):
+        value = bundle_request()
+        value["editablePaths"] = ["Request-State.js", "APP.JS"]
+        value["files"].pop()
+        accepted = validate_request(value)
+        self.assertEqual(accepted["editablePaths"], ["app.js", "request-state.js"])
+        self.assertEqual(accepted["files"], value["files"])
+
+    def test_only_the_approved_path_pair_is_accepted(self):
+        for paths in (None, ["app.js"], ["app.js", "APP.JS"], ["app.js", "index.html"],
+                      ["app.js", "../request-state.js"], ["app.js", "request-state.js", "tests.js"],
+                      ["app.js", ["request-state.js"]]):
+            with self.subTest(paths=paths), self.assertRaises(BridgeError):
+                validate_request({**bundle_request(), "editablePaths": paths})
+
+    def test_bundle_requires_both_unique_editable_sources_and_no_extra_fields(self):
+        value = bundle_request()
+        for files in ([value["files"][0], value["files"][2]], [value["files"][1], value["files"][2]],
+                      [value["files"][0], value["files"][0], value["files"][1]],
+                      [*value["files"][:2], {"path": "../tests.js", "content": "hidden"}]):
+            with self.subTest(files=files), self.assertRaises(BridgeError):
+                validate_request({**value, "files": files})
+        with self.assertRaises(BridgeError):
+            validate_request({**value, "extra": True})
+        del value["editablePaths"]
+        with self.assertRaises(BridgeError):
+            validate_request(value)
+
+    def test_bundle_query_labels_both_javascript_files_and_overrides_full_source_hint(self):
+        value = bundle_request()
+        query = build_query(value, "javascript")
+        self.assertIn("app.js：可编辑文件", query)
+        self.assertIn("request-state.js：可编辑文件", query)
+        self.assertIn("index.html：只读文件", query)
+        self.assertIn("```javascript\n" + value["files"][1]["content"] + "\n```", query)
+        self.assertIn("short, unique single-line old/new substrings", query)
+        self.assertNotIn("complete replacement app.js", query)
 
 
 class EditProposalBoundaryTests(unittest.TestCase):
@@ -446,6 +496,92 @@ class MockedRepairContractTests(unittest.IsolatedAsyncioTestCase):
         with patch("repair_bridge.build_agent", return_value=agent), self.assertRaises(BridgeError):
             await repair(request(), {})
         agent.invoke.assert_awaited_once()
+
+    async def test_bundle_applies_edits_to_both_supplied_files_with_javascript_configured(self):
+        app_edit = {"file": "app.js", "edits": [{"old": "page = 1", "new": "page = 2"}]}
+        state_edit = {"file": "request-state.js", "edits": [
+            {"old": ["const initial = 1;", "const scope = 'all';"],
+             "new": ["const initial = 2;", "const scope = 'retained';"]},
+        ]}
+        proposal = {"changes": [app_edit, state_edit], "explanation": "保留请求状态。"}
+        agent = Mock(invoke=AsyncMock(return_value={"result_type": "answer", "output": json.dumps(proposal)}))
+        config = {"WENXIU_MODEL_OUTPUT_FORMAT": "javascript"}
+        with patch("repair_bridge.build_agent", return_value=agent) as factory:
+            result = await repair(bundle_request(), config)
+        self.assertEqual(result, {"files": [
+            {"path": "app.js", "content": "const page = 2;"},
+            {"path": "request-state.js", "content": "const initial = 2;\r\nconst scope = 'retained';\r\n"},
+        ], "explanation": "保留请求状态。"})
+        factory.assert_called_once_with(config, bundle=True)
+        agent.invoke.assert_awaited_once()
+
+    async def test_bundle_can_return_a_state_only_change(self):
+        proposal = {"changes": [{"file": "request-state.js", "edits": [
+            {"old": "'all'", "new": "'retained'"},
+        ]}], "explanation": "保留请求范围。"}
+        agent = Mock(invoke=AsyncMock(return_value={"result_type": "answer", "output": json.dumps(proposal)}))
+        with patch("repair_bridge.build_agent", return_value=agent):
+            result = await repair(bundle_request(), {})
+        self.assertEqual(result, {"files": [
+            {"path": "request-state.js", "content": "const initial = 1;\r\nconst scope = 'retained';\r\n"},
+        ], "explanation": "保留请求范围。"})
+        agent.invoke.assert_awaited_once()
+
+    async def test_bundle_source_blocks_preserve_plain_code_and_enforce_file_scope(self):
+        response = "```javascript app.js\nconst page = 2;\n```\n```javascript request-state.js\nconst initial = 2;\n```"
+        config = {"WENXIU_BUNDLE_OUTPUT_FORMAT": "source-blocks"}
+        agent = Mock(invoke=AsyncMock(return_value={"result_type": "answer", "output": response}))
+        with patch("repair_bridge.build_agent", return_value=agent):
+            result = await repair(bundle_request(), config)
+        self.assertEqual(result["files"],[
+            {"path":"app.js","content":"const page = 2;\n"},
+            {"path":"request-state.js","content":"const initial = 2;\n"},
+        ])
+        for invalid in (
+            response.replace("request-state.js","index.html"),
+            response.replace("request-state.js","app.js"),
+            response + "\nextra description",
+            response.replace("\n```\n```javascript request-state.js","\n```javascript request-state.js"),
+            response.removesuffix("```"),
+            "```javascript app.js\nconst page = 1;\n```",
+        ):
+            agent = Mock(invoke=AsyncMock(return_value={"result_type":"answer","output":invalid}))
+            with patch("repair_bridge.build_agent",return_value=agent), self.assertRaises(BridgeError):
+                await repair(bundle_request(),config)
+
+    async def test_invalid_bundle_has_one_safe_error_for_the_entire_proposal(self):
+        change = {"file": "app.js", "edits": [{"old": "page = 1", "new": "page = 2"}]}
+        valid = {"changes": [change], "explanation": "待验收"}
+        malformed_changes = (
+            {**change, "file": "index.html"},
+            {**change, "file": "../request-state.js"},
+            {**change, "file": ["request-state.js"]},
+            {**change, "file": "request-state.js"},  # old matches only app.js
+            {"file": "request-state.js", "edits": []},
+            {"file": "request-state.js", "edits": [{"old": "'all'", "new": "'all'"}]},
+            {"file": "request-state.js", "edits": change["edits"] * 6},
+        )
+        for proposal in (
+            {**valid, "changes": []}, {**valid, "changes": [change, change]},
+            {**valid, "changes": [change, change, change]}, {**valid, "explanation": " "},
+            {**valid, "verified": True}, change,
+            *({**valid, "changes": [change, invalid]} for invalid in malformed_changes),
+        ):
+            with self.subTest(proposal=proposal):
+                agent = Mock(invoke=AsyncMock(return_value={"result_type": "answer", "output": json.dumps(proposal)}))
+                with patch("repair_bridge.build_agent", return_value=agent), self.assertRaisesRegex(BridgeError, r"^Bundle proposal is invalid; no patch was accepted\. \[[A-Z_]+\]$"):
+                    await repair(bundle_request(), {})
+                agent.invoke.assert_awaited_once()
+
+    async def test_bundle_rejects_unstructured_output_with_the_same_safe_error(self):
+        for answer in (None, {}, {"result_type": "answer", "output": []},
+                       {"result_type": "answer", "output": "```json\n{}\n```"},
+                       {"result_type": "answer", "output": '{"changes":[],"changes":[],"explanation":"待验收"}'}):
+            with self.subTest(answer=answer):
+                agent = Mock(invoke=AsyncMock(return_value=answer))
+                with patch("repair_bridge.build_agent", return_value=agent), self.assertRaisesRegex(BridgeError, r"^Bundle proposal is invalid; no patch was accepted\. \[[A-Z_]+\]$"):
+                    await repair(bundle_request(), {"WENXIU_MODEL_OUTPUT_FORMAT": "javascript"})
+                agent.invoke.assert_awaited_once()
 
 
 class LocalDiagnosticTests(unittest.TestCase):

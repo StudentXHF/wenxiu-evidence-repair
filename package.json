@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Evidence-first Web bug repair workbench for the openJiuwen competition",
-  "scripts": {"start": "node scripts/start-demo.mjs", "test": "node --test tests/*.test.mjs fixtures/*.test.mjs verification/*.test.mjs", "verify": "node scripts/verify-reference.mjs", "doctor": "node scripts/doctor.mjs"},
+  "scripts": {"start": "node scripts/start-demo.mjs", "test": "node --test tests/*.test.mjs fixtures/*.test.mjs verification/*.test.mjs", "verify": "node scripts/verify-reference.mjs", "compare": "node scripts/compare-strategies.mjs", "doctor": "node scripts/doctor.mjs"},
   "dependencies": {"playwright-core": "1.56.1"},
   "engines": {"node": ">=20"}
 }

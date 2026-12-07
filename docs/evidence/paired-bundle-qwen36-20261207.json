@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "measuredDate": "2026-12-07",
+  "caseId": "tickets-request-bundle",
+  "scope": "One real-model pair on one synthetic ticket-queue case.",
+  "runtime": "openJiuwen ReActAgent with isolated Chrome and trusted host acceptance",
+  "model": {
+    "name": "Qwen3.6-35B-A3B",
+    "source": "institution-provided",
+    "maxTokens": 2400,
+    "timeoutSeconds": 180,
+    "disableThinking": true,
+    "temperature": 0,
+    "topP": 1,
+    "outputFormat": "bundle-edits"
+  },
+  "pairedInputs": {
+    "publicSetupSha256": "9f19be25d772b6493075969bb8c0a9fdffd4dd4632d5998eec2761d3d797e34a",
+    "heldoutDatasetSha256": "020b34b9b3c1900e504ff06be2fc30df4d691982b1fffd0125ede2577b6a15b2",
+    "bothStrategiesReachedHeldout": true
+  },
+  "observations": [
+    {
+      "id": "20261207075134881-1d59c5",
+      "strategy": "feedback-loop",
+      "baseline": {
+        "passed": 3,
+        "total": 5
+      },
+      "public": {
+        "passed": 5,
+        "total": 5
+      },
+      "heldout": {
+        "passed": 10,
+        "total": 10
+      },
+      "changedFiles": [
+        "app.js",
+        "request-state.js"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "invalid-json"
+        },
+        {
+          "number": 2,
+          "outcome": "public-accepted"
+        }
+      ],
+      "elapsedMs": 89963,
+      "integrity": {
+        "originalWorkspaceUnchanged": true,
+        "stagedCandidateUnchanged": true,
+        "protectedFilesUnchanged": true
+      }
+    },
+    {
+      "id": "20261207075306830-204d2a",
+      "strategy": "single-pass",
+      "baseline": {
+        "passed": 3,
+        "total": 5
+      },
+      "public": {
+        "passed": 5,
+        "total": 5
+      },
+      "heldout": {
+        "passed": 10,
+        "total": 10
+      },
+      "changedFiles": [
+        "app.js",
+        "request-state.js"
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "public-accepted"
+        }
+      ],
+      "elapsedMs": 48870,
+      "integrity": {
+        "originalWorkspaceUnchanged": true,
+        "stagedCandidateUnchanged": true,
+        "protectedFilesUnchanged": true
+      }
+    }
+  ],
+  "realModelRequests": 3,
+  "earlierSeparateCohort": {
+    "model": "qwen3-4b",
+    "measuredPairs": 1,
+    "candidateAttempts": 4,
+    "passedRuns": 0,
+    "heldoutEvaluations": 0,
+    "observedFailureStage": "candidate-format"
+  }
+}

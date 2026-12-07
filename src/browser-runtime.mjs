@@ -12,11 +12,11 @@ async function getBrowser() {
   })().catch(error=>{browserPromise=null;throw error;});
   return browserPromise;
 }
-export function verifyInBrowser(options) {
+export function verifyInBrowser(options,runVerification=verify) {
   const operation=tail.catch(()=>{}).then(async()=>{
     const browser=await getBrowser();
     const context=await browser.newContext({viewport:{width:1440,height:1000}});
-    try {return await verify({page:await context.newPage(),...options});}
+    try {return await runVerification({page:await context.newPage(),...options});}
     finally {await context.close();}
   });
   tail=operation;

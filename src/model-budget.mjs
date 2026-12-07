@@ -27,12 +27,12 @@ function exhaustedError(limit) {
   return error;
 }
 
-/** Read metadata only. Missing ledger means zero usage; any other I/O error fails closed. */
-export async function readModelBudget({ directory = DEFAULT_DIRECTORY, limit = modelAttemptLimit() } = {}) {
+/** Read metadata only. The default ledger can start empty; a shared ledger must already exist. */
+export async function readModelBudget({ directory = DEFAULT_DIRECTORY, limit = modelAttemptLimit(), requireExisting = false } = {}) {
   validateLimit(limit);
   let names;
   try { names = await fs.readdir(directory); }
-  catch (error) { if (error.code === 'ENOENT') names = []; else throw error; }
+  catch (error) { if (error.code === 'ENOENT' && !requireExisting) names = []; else throw error; }
   // The highest reserved slot is a persistent high-water mark. Gaps, empty
   // files, or a lower configured limit never refund earlier reservations.
   const slots = names.filter(name => /^[1-9]\d*\.txt$/.test(name)).map(name => Number(name.slice(0, -4)));
@@ -46,11 +46,11 @@ export async function readModelBudget({ directory = DEFAULT_DIRECTORY, limit = m
  * Atomic exclusive file creation makes the limit apply across concurrent calls
  * and application restarts. A created slot is never refunded or removed here.
  */
-export async function reserveModelAttempt({ directory = DEFAULT_DIRECTORY, limit = modelAttemptLimit() } = {}) {
+export async function reserveModelAttempt({ directory = DEFAULT_DIRECTORY, limit = modelAttemptLimit(), requireExisting = false } = {}) {
   validateLimit(limit);
-  const budget = await readModelBudget({ directory, limit });
+  const budget = await readModelBudget({ directory, limit, requireExisting });
   if (budget.exhausted) throw exhaustedError(limit);
-  await fs.mkdir(directory, { recursive: true });
+  if (!requireExisting) await fs.mkdir(directory, { recursive: true });
 
   for (let slot = budget.used + 1; slot <= limit; slot += 1) {
     let handle;

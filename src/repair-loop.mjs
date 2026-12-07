@@ -1,3 +1,5 @@
+import {invalidBundleMessage,readCandidateBundle} from './candidate-bundle.mjs';
+
 const RETRYABLE_FORMAT_ERRORS = new Set([
   '模型返回了重复 JSON 字段，补丁未被接受。',
   '模型返回了不合法的 JSON 数值，补丁未被接受。',
@@ -22,6 +24,7 @@ const RETRYABLE_FORMAT_ERRORS = new Set([
   '模型编辑存在重复或重叠，补丁未被接受。',
   'openJiuwen 答复格式不正确，本次没有接受任何补丁。',
   '模型补丁格式无效，必须返回完整 app.js 和修复说明；原始输出未公开。',
+  invalidBundleMessage,
 ]);
 
 function formatError(message) {
@@ -30,14 +33,23 @@ function formatError(message) {
   return error;
 }
 
-export function candidateDiff(before, after) {
+export function candidateDiff(before, after, filename='app.js') {
   const a = before.split('\n'), b = after.split('\n');
   let start = 0;
   while (start < a.length && start < b.length && a[start] === b[start]) start += 1;
   let endA = a.length, endB = b.length;
   while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) { endA -= 1; endB -= 1; }
-  return ['--- a/app.js', '+++ b/app.js', `@@ -${start + 1},${endA - start} +${start + 1},${endB - start} @@`,
+  return [`--- a/${filename}`, `+++ b/${filename}`, `@@ -${start + 1},${endA - start} +${start + 1},${endB - start} @@`,
     ...a.slice(start, endA).map((line) => `-${line}`), ...b.slice(start, endB).map((line) => `+${line}`)].join('\n');
+}
+
+export function observedFixtureRequests(entries) {
+  return (Array.isArray(entries) ? entries : [])
+    .filter(entry => typeof entry?.requestPath === 'string'
+      && (/^\/api\/products(?:\?|$)/.test(entry.requestPath)
+        || /^\/api\/tickets(?:\?status=(?:all|open|in-progress|resolved|escalated))?$/.test(entry.requestPath))
+      && Number.isInteger(entry.status) && entry.status >= 100 && entry.status <= 599)
+    .slice(0,10).map(entry=>({requestPath:entry.requestPath.slice(0,2048),status:entry.status}));
 }
 
 /** Explicit allowlist: never copy oracle rows, screenshots, paths or metadata. */
@@ -46,10 +58,7 @@ export function publicFeedbackChecks(result) {
   return (result?.checks || []).map((check) => ({
     name: String(check.name), passed: check.passed === true,
     detail: String(check.detail || '').slice(0, 2400),
-    observedRequests: (Array.isArray(check.observedRequests) ? check.observedRequests : [])
-      .filter((entry) => typeof entry?.requestPath === 'string' && /^\/api\/products(?:\?|$)/.test(entry.requestPath)
-        && Number.isInteger(entry.status) && entry.status >= 100 && entry.status <= 599)
-      .slice(0, 10).map((entry) => ({ requestPath: entry.requestPath.slice(0, 2048), status: entry.status })),
+    observedRequests: observedFixtureRequests(check.observedRequests),
   }));
 }
 
@@ -79,7 +88,7 @@ export function classifyPublicValidation(result, requiredNames) {
  * immediately; the caller may run hidden acceptance once, outside this loop.
  */
 export async function runRepairLoop({
-  task, originalSource, indexHtml, baseline, maxAttempts = 3, patchSource = 'openjiuwen-model',
+  task, originalSource, originalFiles, indexHtml, baseline, maxAttempts = 3, patchSource = 'openjiuwen-model',
   generateCandidate, saveCandidate, checkSyntax, applyCandidate, verifyPublic,
   onProgress = async () => {}, onAttempt = async () => {}, now = () => new Date(),
 }) {
@@ -87,6 +96,9 @@ export async function runRepairLoop({
   const requiredNames = baseline?.checks?.map((check) => check.name);
   if (!requiredNames?.length || new Set(requiredNames).size !== requiredNames.length) throw new Error('缺少完整且唯一的基线检查。');
   let currentSource = originalSource;
+  const bundled=Array.isArray(originalFiles)&&originalFiles.length>1;
+  const editablePaths=bundled?originalFiles.map(file=>file.path):null;
+  let currentFiles=bundled?originalFiles:null;
   let lastPublicChecks = publicFeedbackChecks(baseline);
   let feedback = { checks: lastPublicChecks };
   const attempts = [];
@@ -107,14 +119,26 @@ export async function runRepairLoop({
     try {
       repair = await generateCandidate({
         task,
-        files: [{ path: 'app.js', content: currentSource }, ...(typeof indexHtml === 'string' ? [{ path: 'index.html', content: indexHtml }] : [])],
+        files: [...(bundled?currentFiles:[{ path: 'app.js', content: currentSource }]), ...(typeof indexHtml === 'string' ? [{ path: 'index.html', content: indexHtml }] : [])],
+        ...(bundled?{editablePaths}:{}),
         failureEvidence: feedback,
       });
-      if (!repair || repair.file !== 'app.js' || typeof repair.content !== 'string' || !repair.content.trim()
-        || repair.content.length > 100000 || typeof repair.explanation !== 'string' || !repair.explanation.trim()) {
-        throw formatError('模型补丁格式无效，必须返回完整 app.js 和修复说明；原始输出未公开。');
+      if(bundled) {
+        readCandidateBundle(repair,editablePaths);
+        const changes=new Map(repair.files.map(file=>[file.path,file.content]));
+        if(currentFiles.some(file=>changes.has(file.path)&&changes.get(file.path)===file.content)) {
+          throw formatError('模型没有修改代码，本次未产生修复。');
+        }
+        repair={explanation:repair.explanation,files:currentFiles.map(file=>({
+          path:file.path,content:changes.get(file.path)??file.content,
+        }))};
+      } else {
+        if (!repair || repair.file !== 'app.js' || typeof repair.content !== 'string' || !repair.content.trim()
+          || repair.content.length > 100000 || typeof repair.explanation !== 'string' || !repair.explanation.trim()) {
+          throw formatError('模型补丁格式无效，必须返回完整 app.js 和修复说明；原始输出未公开。');
+        }
+        if (repair.content === currentSource) throw formatError('模型没有修改代码，本次未产生修复。');
       }
-      if (repair.content === currentSource) throw formatError('模型没有修改代码，本次未产生修复。');
     } catch (error) {
       const message = String(error.message || error);
       const retryable = error.code === 'CANDIDATE_FORMAT_ERROR' || RETRYABLE_FORMAT_ERRORS.has(message);
@@ -127,9 +151,17 @@ export async function runRepairLoop({
     }
 
     candidate = repair;
-    patch = { diff: candidateDiff(originalSource, repair.content), explanation: repair.explanation, source: patchSource };
+    if(bundled) {
+      const changed=repair.files.map((file,index)=>({file,original:originalFiles[index]}))
+        .filter(({file,original})=>file.content!==original.content);
+      patch={diff:changed.map(({file,original})=>candidateDiff(original.content,file.content,file.path)).join('\n'),
+        changedFiles:changed.map(({file})=>file.path),explanation:repair.explanation,source:patchSource};
+      currentFiles=repair.files;
+    } else {
+      patch={diff:candidateDiff(originalSource,repair.content),explanation:repair.explanation,source:patchSource};
+      currentSource=repair.content;
+    }
     validation = null;
-    currentSource = repair.content;
     attempt.patch = patch;
     let candidateFile;
     try {

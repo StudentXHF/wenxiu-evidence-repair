@@ -57,6 +57,7 @@ function updateStartButton() {
 
 function updateMode() {
   const mode = document.querySelector('input[name="mode"]:checked').value;
+  $('strategy-field').hidden = mode !== 'model';
   $('mode-note').textContent = mode === 'model' ? '仅使用已确认免费的服务、本地模型或教研室提供的接口，由 openJiuwen 生成候选补丁；实际结果由独立验收决定。' : mode === 'negative-control' ? '故意应用记住公开数据的过拟合补丁：预期公开检查通过，隐藏新数据复验失败，从而验证验收能否识别投机补丁。全程不调用模型。' : '当前模式用于验证复现、补丁应用与回归流程；参考补丁不是模型自主生成的结果。';
   updateStartButton();
 }
@@ -134,6 +135,11 @@ function updateCase() {
     $('description').value = state.caseDrafts.get(selected.id) ?? selected.description ?? '';
     state.currentCaseId = selected.id;
   }
+  const negative = $('negative-mode');
+  negative.disabled = selected?.supportsNegativeControl === false;
+  $('negative-hint').textContent = negative.disabled ? '此场景可运行流程验证和模型修复' : '应用记住公开数据的补丁，检查隐藏验收能否识别';
+  if (negative.disabled && negative.checked) document.querySelector('input[value="reference"]').checked = true;
+  updateMode();
 }
 
 async function loadHistory() {
@@ -206,6 +212,12 @@ function renderEvidence(prefix, evidence) {
     marker.setAttribute('aria-label', check.passed === true ? '通过' : '未通过');
     const text = node('div');
     text.append(node('div', 'check-name', check.name), node('div', 'check-detail', check.detail));
+    if (Array.isArray(check.observedRequests) && check.observedRequests.length) {
+      const trace = node('details','attempt-details');
+      trace.append(node('summary','','查看响应顺序'));
+      trace.append(node('pre','attempt-diff',check.observedRequests.map(entry=>entry.status+' '+entry.requestPath).join('\n')));
+      text.append(trace);
+    }
     row.append(marker, text);
     checks.append(row);
   }
@@ -323,7 +335,8 @@ function renderRun(run) {
   $('run-status').className = `status-badge ${runStatusTone(run)}${active(run) ? ' busy' : ''}`;
   $('run-id').textContent = run.id || '—';
   $('run-case-title').textContent = caseTitle(run);
-  $('run-mode-label').textContent = `${modeLabel(run.mode)} · ${prettyTime(run.startedAt)}`;
+  const strategy = run.strategy === 'single-pass' ? ' · 单轮修复' : run.strategy === 'feedback-loop' ? ' · 反馈修复' : '';
+  $('run-mode-label').textContent = `${modeLabel(run.mode)}${strategy} · ${prettyTime(run.startedAt)}`;
   $('run-summary').textContent = expectedRejection(run) ? '反例已拒绝：过拟合补丁通过公开数据检查，但未通过隐藏新数据复验。验收成功识别了投机补丁；本次不调用模型，未判为修复通过。' : run.mode === 'negative-control' && run.status === 'passed' ? '反例未被拒绝：当前验收未能识别这个记住公开数据的补丁，需要检查验收覆盖。该结果不能作为修复成功证据。' : typeof run.summary === 'string' && run.summary ? run.summary : active(run) ? '任务正在执行，检查结果与验证证据将持续更新。' : '本次运行尚未提供结论。';
   $('run-error').textContent = typeof run.error === 'string' ? run.error : run.error ? JSON.stringify(run.error) : '';
   $('run-error').hidden = !run.error;
@@ -388,10 +401,11 @@ $('run-form').addEventListener('submit', async (event) => {
   try {
     const mode = document.querySelector('input[name="mode"]:checked').value;
     if (mode === 'model' && !state.modelReady) throw new Error(state.modelUnavailableReason);
-    const result = await api('/api/runs', { method: 'POST', body: JSON.stringify({ caseId: $('case-select').value, mode, description }) });
+    const strategy = mode === 'model' ? $('repair-strategy').value : undefined;
+    const result = await api('/api/runs', { method: 'POST', body: JSON.stringify({ caseId: $('case-select').value, mode, description, strategy }) });
     if (!result.id) throw new Error('服务未返回运行编号。');
     const selected = state.cases.find((item) => item.id === $('case-select').value);
-    state.run = { id: result.id, status: 'queued', mode, description, caseId: selected?.id, caseTitle: selected?.title, steps: [] };
+    state.run = { id: result.id, status: 'queued', mode, strategy, description, caseId: selected?.id, caseTitle: selected?.title, steps: [] };
     renderRun(state.run);
     selectRun(result.id);
     await loadHistory();

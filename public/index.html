@@ -46,8 +46,11 @@
             <label for="description">发生了什么？<span class="label-aside">用业务语言描述</span></label><textarea id="description" name="description" rows="4" minlength="5" maxlength="3000" required>库存列表筛选“办公”后，第一页结果正确；点击下一页，筛选条件丢失，出现了其他分类的商品。请修复这个问题，并验证筛选与分页都能正常工作。</textarea>
             <fieldset class="mode-fieldset"><legend>执行方式</legend>
               <label class="mode-option"><input type="radio" name="mode" value="reference" checked><span><strong>流程验证</strong><small>使用参考补丁，不调用模型</small></span><span class="mode-tag">可复现</span></label>
-              <label class="mode-option"><input type="radio" name="mode" value="negative-control"><span><strong>过拟合反例</strong><small>应用记住公开数据的补丁，检查隐藏验收能否识别</small></span><span class="mode-tag">0 模型调用</span></label>
+              <label class="mode-option"><input id="negative-mode" type="radio" name="mode" value="negative-control"><span><strong>过拟合反例</strong><small id="negative-hint">应用记住公开数据的补丁，检查隐藏验收能否识别</small></span><span class="mode-tag">0 模型调用</span></label>
               <label class="mode-option" id="model-option"><input id="model-mode" type="radio" name="mode" value="model" disabled><span><strong>openJiuwen 智能修复</strong><small id="model-hint">正在检查模型配置…</small></span></label>
+            </fieldset>
+            <fieldset id="strategy-field" class="mode-fieldset" hidden><legend><label for="repair-strategy">修复策略</label></legend>
+              <select id="repair-strategy"><option value="feedback-loop">反馈修复 · 最多生成三轮</option><option value="single-pass">单轮修复 · 最多生成一轮</option></select>
             </fieldset>
             <p class="model-policy">模型模式仅接入已确认免费的服务、本地模型或教研室提供的接口。</p>
             <p id="model-budget" class="model-budget" role="status">正在读取本机调用额度…</p>

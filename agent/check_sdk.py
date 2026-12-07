@@ -7,7 +7,7 @@ import os
 import socket
 from unittest.mock import patch
 
-from repair_bridge import JAVASCRIPT_SYSTEM_PROMPT, SYSTEM_PROMPT, build_agent, build_query, output_format
+from repair_bridge import BUNDLE_SYSTEM_PROMPT, JAVASCRIPT_SYSTEM_PROMPT, SYSTEM_PROMPT, build_agent, build_query, output_format
 
 
 def no_network(*args, **kwargs):
@@ -56,7 +56,7 @@ async def inspect_mock_wire_body(agent, expected_thinking):
     return {"maxTokens": 4096, "timeoutSeconds": 120, "temperature": 0.7, "topP": 0.8, "enableThinking": expected_thinking, "chatCompletionsPathVerified": True}
 
 
-async def inspect_agent_messages(config, reject_thinking=False):
+async def inspect_agent_messages(config, reject_thinking=False, *, bundle=False):
     """Exercise the actual ReAct -> Model -> HTTP -> answer path in memory."""
     import httpx
     from openai import AsyncOpenAI
@@ -72,13 +72,27 @@ async def inspect_agent_messages(config, reject_thinking=False):
         },
     }
     mode = output_format(config)
-    query = build_query(request_data, mode)
-    expected_answer = json.dumps({
-        "file": "app.js", "edits": [{"old": ["const status = 'old';"], "new": ["const status = 'new';"]}],
-        "explanation": "离线合成响应开头。" + "保留返回文本与中文。" * 200 + "离线合成响应结尾。",
-    }, ensure_ascii=False)
-    if mode == "javascript":
+    app_edits = [{"old": ["const status = 'old';"], "new": ["const status = 'new';"]}]
+    explanation = "离线合成响应开头。" + "保留返回文本与中文。" * 200 + "离线合成响应结尾。"
+    if bundle:
+        state_source = "export const limit = 1;\r\n"
+        request_data["files"].append({"path": "request-state.js", "content": state_source})
+        request_data["editablePaths"] = ["app.js", "request-state.js"]
+        expected_answer = json.dumps({"changes": [
+            {"file": "app.js", "edits": app_edits},
+            {"file": "request-state.js", "edits": [{"old": "limit = 1", "new": "limit = 2"}]},
+        ], "explanation": explanation}, ensure_ascii=False)
+        expected_system = BUNDLE_SYSTEM_PROMPT
+        session_format = "bundle-edits"
+    elif mode == "javascript":
         expected_answer = source.replace("const status = 'old';", "const status = 'new';")
+        expected_system = JAVASCRIPT_SYSTEM_PROMPT
+        session_format = mode
+    else:
+        expected_answer = json.dumps({"file": "app.js", "edits": app_edits, "explanation": explanation}, ensure_ascii=False)
+        expected_system = SYSTEM_PROMPT
+        session_format = mode
+    query = build_query(request_data, mode)
     captured = []
 
     def respond(request):
@@ -93,12 +107,12 @@ async def inspect_agent_messages(config, reject_thinking=False):
             "usage": {"prompt_tokens": 100, "completion_tokens": 100, "total_tokens": 200},
         })
 
-    agent = build_agent(config)
+    agent = build_agent(config, bundle=bundle)
     client = agent._get_llm()._client
     # Production invokes one candidate per fresh bridge process. In this shared
     # offline process the SDK otherwise retains default_session history between
     # cases, so isolate sessions to exercise the same fresh-conversation shape.
-    agent_input = {"query": query, "conversation_id": f"offline-wire-{mode}-{int(reject_thinking)}"}
+    agent_input = {"query": query, "conversation_id": f"offline-wire-{session_format}-{int(reject_thinking)}"}
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as transport:
         async with AsyncOpenAI(api_key="offline-placeholder-not-a-secret", base_url="http://192.168.50.20:3001/v1", http_client=transport, max_retries=0) as openai:
             with patch.object(client, "_create_async_openai_client", return_value=openai):
@@ -120,10 +134,13 @@ async def inspect_agent_messages(config, reject_thinking=False):
     assert body["top_p"] == 0.8
     messages = body["messages"]
     assert [message["role"] for message in messages] == ["system", "user"]
-    expected_system = JAVASCRIPT_SYSTEM_PROMPT if mode == "javascript" else SYSTEM_PROMPT
     assert messages[0]["content"].strip() == expected_system.strip()
     assert messages[1]["content"] == query
     assert source in messages[1]["content"]
+    if bundle:
+        assert state_source in messages[1]["content"]
+        assert "request-state.js：可编辑文件" in query
+        assert "complete replacement app.js" not in query
     assert body.get("tools") in (None, [])
     assert result == {"result_type": "answer", "output": expected_answer}
     return {
@@ -135,7 +152,7 @@ async def inspect_agent_messages(config, reject_thinking=False):
         "toolsAbsent": True, "responseExact": True, "responseCharacters": len(expected_answer),
         "enableThinking": body.get("enable_thinking"),
         "temperature": body["temperature"], "topP": body["top_p"],
-        "outputFormat": mode,
+        "outputFormat": session_format,
         "isolatedSession": True,
         "disabledThinkingFallbackEnabled": False,
     }
@@ -169,6 +186,7 @@ def main():
             thinking_wire = loop.run_until_complete(inspect_mock_wire_body(thinking_agent, expected_thinking=True))
             agent_messages = loop.run_until_complete(inspect_agent_messages({**dummy, "WENXIU_MODEL_DISABLE_THINKING": "false"}))
             javascript_messages = loop.run_until_complete(inspect_agent_messages({**dummy, "WENXIU_MODEL_OUTPUT_FORMAT": "javascript"}))
+            bundle_messages = loop.run_until_complete(inspect_agent_messages({**dummy, "WENXIU_MODEL_OUTPUT_FORMAT": "javascript"}, bundle=True))
             rejected_request = loop.run_until_complete(inspect_agent_messages(dummy, reject_thinking=True))
     finally:
         loop.close()
@@ -182,6 +200,7 @@ def main():
         "thinkingMockWireVerified": thinking_wire,
         "agentMessagesVerified": agent_messages,
         "javascriptMessagesVerified": javascript_messages,
+        "bundleMessagesVerified": bundle_messages,
         "rejectedRequestVerified": rejected_request,
     }))
 

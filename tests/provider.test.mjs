@@ -86,6 +86,35 @@ test('Bridge stdout preserves complete Chinese source when UTF-8 is byte-split',
   assert.deepEqual(JSON.parse(child.input),input);
 });
 
+test('bundle bridge accepts only approved changed files and provides a safe retry diagnostic',async()=>{
+  const input={editablePaths:['app.js','request-state.js']};
+  const valid={files:[{path:'request-state.js',content:'const version = 2;'}],explanation:'更新请求代次'};
+  for(const result of [valid,{...valid,files:[...valid.files,{path:'index.html',content:'<p>坏</p>'}]}]) {
+    const child=fakeChild();
+    const pending=readRepairProcess(child,input);
+    child.stdout.emit('data',Buffer.from(JSON.stringify(result)));
+    child.emit('close',0);
+    if(result===valid) assert.deepEqual(await pending,valid);
+    else await assert.rejects(pending,{code:'CANDIDATE_FORMAT_ERROR'});
+  }
+  const child=fakeChild();
+  const pending=readRepairProcess(child,input);
+  child.stderr.emit('data',Buffer.from(JSON.stringify({error:'Bundle proposal is invalid; no patch was accepted.'})));
+  child.emit('close',2);
+  await assert.rejects(pending,{code:'CANDIDATE_FORMAT_ERROR'});
+});
+
+test('bundle diagnostics expose only fixed reasons and remain retryable',async()=>{
+  const child=fakeChild();
+  const pending=readRepairProcess(child,{editablePaths:['app.js','request-state.js']});
+  const prefix='Bundle proposal is invalid; no patch was accepted.';
+  child.stderr.emit('data',Buffer.from(JSON.stringify({error:prefix+' [SOURCE_MATCH]'})));
+  child.emit('close',2);
+  await assert.rejects(pending,error=>error.code==='CANDIDATE_FORMAT_ERROR'&&error.message.includes('唯一匹配'));
+  const unknown=JSON.stringify({error:prefix+' [SOURCE_MATCH] arbitrary provider content'});
+  assert.equal(safeBridgeError(unknown,2),safeBridgeError('',2));
+});
+
 test('Only known bridge diagnostics produce specific fixed messages',()=>{
   for(const message of ['Edit old and new must both be text or line arrays.','Edit lines must be strings without embedded line endings.','Line-array edits require uniform source line endings.']) {
     assert.notEqual(safeBridgeError(JSON.stringify({error:message}),2),safeBridgeError('',2));

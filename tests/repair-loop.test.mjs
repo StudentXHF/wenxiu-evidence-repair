@@ -19,6 +19,40 @@ function publicResult(passed = true, checkNames = names) {
 }
 const proposal = (number) => ({ file: 'app.js', content: `const candidate = ${number};`, explanation: `第 ${number} 个候选，待验证` });
 
+const twoSources=[{path:'app.js',content:'const ui = 0;'},
+  {path:'request-state.js',content:'const state = 0;'}];
+
+test('bundle repairs preserve a previous file change during feedback and check the resulting complete candidate',async()=>{
+  const {loop,calls}=harness({
+    generations:[
+      {files:[{path:'app.js',content:'const ui = 1;'}],explanation:'修复列表提交'},
+      {files:[{path:'request-state.js',content:'const state = 1;'}],explanation:'更新请求序号'},
+    ],
+    validations:[publicResult(false),publicResult(true)],
+  });
+  loop.originalFiles=twoSources;
+  const result=await runRepairLoop(loop);
+  assert.equal(result.passed,true);
+  assert.deepEqual(calls.inputs[0].editablePaths,['app.js','request-state.js']);
+  assert.equal(calls.inputs[1].files.find(f=>f.path==='app.js').content,'const ui = 1;');
+  assert.deepEqual(result.candidate.files,[
+    {path:'app.js',content:'const ui = 1;'},{path:'request-state.js',content:'const state = 1;'},
+  ]);
+  assert.deepEqual(result.patch.changedFiles,['app.js','request-state.js']);
+  assert.match(result.patch.diff,/\+\+\+ b\/request-state\.js/);
+});
+
+test('one invalid bundle item prevents the entire candidate from being written or applied',async()=>{
+  const {loop,calls}=harness({maxAttempts:1,generations:[{files:[
+    {path:'app.js',content:'const ui = 1;'}, {path:'../data.json',content:'[]'},
+  ],explanation:'无效候选'}]});
+  loop.originalFiles=twoSources;
+  const result=await runRepairLoop(loop);
+  assert.equal(result.passed,false);
+  assert.equal(result.stopReason,'attempt-limit');
+  assert.equal(calls.saved.length+calls.applied.length,0);
+});
+
 function harness({ generations = [proposal(1)], validations = [publicResult(true)], syntax = () => ({ passed: true }), maxAttempts = 3 } = {}) {
   const calls = { inputs: [], saved: [], applied: [], verified: [], attempts: [], progress: [] };
   let clock = 0;

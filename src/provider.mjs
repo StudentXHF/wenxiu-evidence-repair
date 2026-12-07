@@ -3,7 +3,12 @@ import fs from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {ROOT} from './paths.mjs';
 import {modelAttemptLimit,readModelBudget,reserveModelAttempt} from './model-budget.mjs';
+import {invalidBundleMessage,readCandidateBundle} from './candidate-bundle.mjs';
 export const python=process.env.WENXIU_PYTHON || path.join(ROOT,'.venv',...(process.platform==='win32'?['Scripts','python.exe']:['bin','python']));
+export function bundleModelOutputFormat(env=process.env) {
+  const format=String(env.WENXIU_BUNDLE_OUTPUT_FORMAT??'edits').trim();
+  return format==='edits'?'bundle-edits':format==='source-blocks'?'bundle-source':null;
+}
 export function modelProcessTimeoutMs(env=process.env) {
   const raw=env.WENXIU_MODEL_TIMEOUT_SECONDS===undefined?'120':String(env.WENXIU_MODEL_TIMEOUT_SECONDS).trim();
   const seconds=Number(raw);
@@ -29,6 +34,8 @@ const MAX_STDOUT_BYTES=512000;
 const MAX_STDERR_BYTES=8192;
 const GENERIC_BRIDGE_ERROR='openJiuwen 修复进程失败，请检查模型服务配置及依赖；原始错误内容未公开。';
 const knownBridgeErrors=new Map([
+  ['Bundle proposal is invalid; no patch was accepted.',invalidBundleMessage],
+  ['Invalid bundle output format: expected edits or source-blocks.','多文件输出格式配置无效。'],
   ['JSON contains duplicate object keys.','模型返回了重复 JSON 字段，补丁未被接受。'],
   ['JSON must not contain NaN or Infinity.','模型返回了不合法的 JSON 数值，补丁未被接受。'],
   ['Expected valid JSON; Markdown and trailing text are not accepted.','模型没有返回严格 JSON，请重试或调整所选模型。'],
@@ -62,12 +69,26 @@ const knownBridgeErrors=new Map([
   ['openJiuwen dependency import failed. Install the complete pinned requirements into the selected interpreter.','openJiuwen 依赖加载失败，请按 agent/requirements.txt 修复依赖。'],
   ['WENXIU_MODEL_BASE_URL must be an HTTP(S) API base URL without embedded credentials, query or fragment.','模型服务地址格式不正确，请配置不含凭据、查询参数或片段的 HTTP(S) API 地址。'],
 ]);
+const bundleReasons=new Map([
+  ['RESPONSE_SHAPE','模型没有返回可解析的最终文本。'],
+  ['MARKDOWN_WRAPPER','模型使用了 Markdown 代码围栏。'],
+  ['INVALID_JSON','模型返回的文本无法解析为严格 JSON。'],
+  ['FILE_SCOPE','模型指定了重复文件或超出了允许编辑的文件。'],
+  ['SOURCE_MATCH','待替换的原文无法唯一匹配，或修改范围有重叠。'],
+  ['SOURCE_BLOCKS','需要带有正确文件名的完整 JavaScript 代码块。'],
+  ['EDIT_STRUCTURE','修改项字段、数量或内容与约定不符。'],
+]);
 const inputErrors=new Set([
   'Input must be a JSON object.','Input requires exactly task, files and failureEvidence.',
   'task must be a non-empty string or object.','files must contain app.js and optionally index.html.',
   'Each input file requires exactly path and content.','Only unique app.js and index.html inputs are allowed.',
   'Input source must be non-empty text.','Input source exceeds the size limit.',
   'Input must include app.js.','Input exceeds 500000 bytes.','Input must be UTF-8 encoded JSON.',
+  'Bundle input requires exactly task, files, failureEvidence and editablePaths.',
+  'editablePaths must contain exactly app.js and request-state.js.',
+  'Bundle files must contain app.js, request-state.js and optionally index.html.',
+  'Only unique app.js, request-state.js and index.html inputs are allowed in a bundle.',
+  'Bundle input must include app.js and request-state.js.',
 ]);
 
 // Never forward an arbitrary JSON error: bridge stderr is still untrusted.
@@ -80,6 +101,8 @@ export function safeBridgeError(stderr,exitCode,{truncated=false}={}) {
     if(!value||Array.isArray(value)||typeof value!=='object'||Object.keys(value).length!==1||typeof value.error!=='string') return GENERIC_BRIDGE_ERROR;
     const message=value.error;
     if(knownBridgeErrors.has(message)) return knownBridgeErrors.get(message);
+    const bundleCode=/^Bundle proposal is invalid; no patch was accepted\. \[([A-Z_]+)\]$/.exec(message)?.[1];
+    if(bundleReasons.has(bundleCode)) return invalidBundleMessage+bundleReasons.get(bundleCode);
     if(inputErrors.has(message)) return '修复桥接器拒绝了输入格式，请检查应用与桥接器版本是否一致。';
     if(/^Missing environment configuration: WENXIU_MODEL_(?:API_KEY|BASE_URL|NAME)(?:, WENXIU_MODEL_(?:API_KEY|BASE_URL|NAME))*$/.test(message)) return '模型配置缺少必需的环境变量，请检查 API 密钥、服务地址和模型名称。';
     if(/^Expected openjiuwen==[0-9A-Za-z.+!-]{1,64}; found [0-9A-Za-z.+!-]{1,64}\. Reinstall agent\/requirements\.txt\.$/.test(message)) return 'openJiuwen 版本与桥接器要求不一致，请按 agent/requirements.txt 安装指定版本。';
@@ -96,7 +119,9 @@ export function readRepairProcess(child,input,{timeoutMs=150000}={}) {
       if(finished) return;
       finished=true;clearTimeout(timer);
       try {child.kill();} catch {}
-      reject(new Error(message));
+      const error=new Error(message);
+      if(message.startsWith(invalidBundleMessage)) error.code='CANDIDATE_FORMAT_ERROR';
+      reject(error);
     }
     child.stdout.on('data',chunk=>{
       if(finished) return;
@@ -125,9 +150,10 @@ export function readRepairProcess(child,input,{timeoutMs=150000}={}) {
       try {
         const text=new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(output,outputSize));
         const repair=JSON.parse(text.trim());
-        if(!repair||typeof repair!=='object'||Array.isArray(repair)||Object.keys(repair).sort().join(',')!=='content,explanation,file'||repair.file!=='app.js'||typeof repair.content!=='string'||repair.content.length>100000||!repair.content.trim()||typeof repair.explanation!=='string'||!repair.explanation.trim()||repair.explanation.length>8000) throw new Error();
+        if(Array.isArray(input?.editablePaths)) readCandidateBundle(repair,input.editablePaths);
+        else if(!repair||typeof repair!=='object'||Array.isArray(repair)||Object.keys(repair).sort().join(',')!=='content,explanation,file'||repair.file!=='app.js'||typeof repair.content!=='string'||repair.content.length>100000||!repair.content.trim()||typeof repair.explanation!=='string'||!repair.explanation.trim()||repair.explanation.length>8000) throw new Error();
         finished=true;resolve(repair);
-      } catch {fail('模型补丁格式无效，必须返回完整 app.js 和修复说明；原始输出未公开。');}
+      } catch {fail(Array.isArray(input?.editablePaths)?invalidBundleMessage:'模型补丁格式无效，必须返回完整 app.js 和修复说明；原始输出未公开。');}
     });
     try {child.stdin.end(JSON.stringify(input));}
     catch {fail('无法向修复进程发送任务，请检查任务数据。');}
@@ -146,7 +172,10 @@ export async function modelBudgetHealth({env=process.env,directory}={}) {
   let limit=null;
   try {
     limit=modelAttemptLimit(env);
-    return {available:true,...await readModelBudget({directory,limit})};
+    const configuredDirectory=directory===undefined?env.WENXIU_MODEL_BUDGET_DIRECTORY:undefined;
+    const requireExisting=configuredDirectory!==undefined;
+    if(requireExisting&&!path.isAbsolute(configuredDirectory)) throw new Error('Configured model ledger must use an absolute directory');
+    return {available:true,...await readModelBudget({directory:configuredDirectory??directory,limit,requireExisting})};
   } catch(error) {
     return {available:false,used:null,limit,remaining:0,exhausted:false,error:error.code==='MODEL_ATTEMPT_LIMIT_INVALID'?'MODEL_ATTEMPT_LIMIT_INVALID':'MODEL_BUDGET_UNAVAILABLE'};
   }
@@ -160,6 +189,7 @@ export async function modelHealth({env=process.env,budgetDirectory,checkJiuwen=p
   return {...configuration,jiuwenAvailable,budget,canGenerateRepair:configuration.modelConfigured&&jiuwenAvailable&&budget.available&&!budget.exhausted};
 }
 export async function generateRepair(input) {
+  if(input.editablePaths&&!bundleModelOutputFormat()) throw new Error('多文件输出格式配置无效。');
   const timeoutMs=modelProcessTimeoutMs();
   const health=await modelHealth();
   if(health.costMode==='unset') throw new Error('模型尚未配置：只接受免费服务、教研室提供的内网服务或本地模型。请设置 WENXIU_MODEL_COST_MODE=free/provided/local。');
@@ -173,7 +203,8 @@ export async function generateRepair(input) {
     error.code='MODEL_ATTEMPT_LIMIT_REACHED';throw error;
   }
   if(!health.jiuwenAvailable) throw new Error('openJiuwen 尚未安装到项目虚拟环境。请先运行安装脚本。');
-  await reserveModelAttempt({limit:health.budget.limit});
+  const directory=process.env.WENXIU_MODEL_BUDGET_DIRECTORY;
+  await reserveModelAttempt({directory,limit:health.budget.limit,requireExisting:directory!==undefined});
   let child;
   try {child=spawn(python,[path.join(ROOT,'agent','repair_bridge.py')],{windowsHide:true,stdio:['pipe','pipe','pipe'],env:{...process.env,PYTHONIOENCODING:'utf-8'}});}
   catch {throw new Error('无法启动 openJiuwen 修复进程，请检查本地 Python 与模型环境配置。');}

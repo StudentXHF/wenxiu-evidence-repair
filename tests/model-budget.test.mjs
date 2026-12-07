@@ -54,6 +54,13 @@ test('budget reads do not create missing ledgers and expose no path or timestamp
   await assert.rejects(fs.access(directory), {code: 'ENOENT'});
 });
 
+test('a configured shared ledger that disappears never starts over at slot one', async (t) => {
+  const directory = path.join(await ownTestDirectory(t), 'externally-managed');
+  await assert.rejects(readModelBudget({directory,limit:5,requireExisting:true}),{code:'ENOENT'});
+  await assert.rejects(reserveModelAttempt({directory,limit:5,requireExisting:true}),{code:'ENOENT'});
+  await assert.rejects(fs.access(directory),{code:'ENOENT'});
+});
+
 test('raising the limit preserves five historical slots and permits only the additional total', async (t) => {
   const directory = await ownTestDirectory(t);
   for (let index = 0; index < 5; index++) await reserveModelAttempt({directory, limit: 5});

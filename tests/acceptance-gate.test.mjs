@@ -16,3 +16,14 @@ test('empty or duplicate required manifests and unconfirmed integrity never pass
 test('same data fingerprints and malformed hashes refuse acceptance',()=>{
   for(const change of [x=>x.heldoutResult.oracleSha256=x.publicResult.oracleSha256,x=>x.publicResult.oracleSha256='',x=>x.heldoutResult.oracleSha256='g'.repeat(64)]){const x=good();change(x);assert.equal(evaluateAcceptance(x).passed,false);}
 });
+test('host can require additional non-disclosed checks in the hidden phase',()=>{
+  const x=good();
+  x.heldoutRequiredChecks=['pagination','reset','race-to-empty'];
+  assert.equal(evaluateAcceptance(x).passed,false);
+  x.heldoutResult.checks.push({name:'race-to-empty',passed:true,kind:'pass'});
+  assert.equal(evaluateAcceptance(x).passed,true);
+  x.heldoutResult.checks.at(-1).name='a different check';
+  assert.equal(evaluateAcceptance(x).passed,false);
+  x.heldoutRequiredChecks=['pagination','pagination'];
+  assert.deepEqual(evaluateAcceptance(x).reasons,['INVALID_CHECK_MANIFEST']);
+});

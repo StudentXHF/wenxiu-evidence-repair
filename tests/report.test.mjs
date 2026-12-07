@@ -79,6 +79,22 @@ test('Report projection removes configuration, local paths, local service URLs a
   assert.deepEqual(json.validation.checks[0].evidence,{expectedIds:['SP-1'],actualIds:['SP-2']});
 });
 
+test('out-of-order request evidence preserves the response sequence without exporting arbitrary URLs',async t=>{
+  const directory=await temporaryRun(t);
+  const value=record();
+  value.baseline.checks[0].observedRequests=[
+    {requestPath:'/api/tickets?status=resolved',status:200},
+    {requestPath:'/api/tickets?status=open',status:200},
+    {requestPath:'/api/tickets?status=open&secret=hidden-value',status:200},
+    {requestPath:'https://example.invalid/private',status:200},
+  ];
+  await writeEvidenceReport(value,directory);
+  const {json,html}=await readReports(directory);
+  assert.deepEqual(json.baseline.checks[0].observedRequests,value.baseline.checks[0].observedRequests.slice(0,2));
+  assert.ok(html.indexOf('status=resolved')<html.indexOf('status=open'));
+  assert.ok(!html.includes('hidden-value'));
+});
+
 test('Traversal, encoded paths, absolute paths, another run, non-PNG and forged PNG are not read',async t=>{
   const directory=await temporaryRun(t);
   const otherPng=Buffer.concat([png,Buffer.from('OUTSIDE_FILE_CANARY')]);

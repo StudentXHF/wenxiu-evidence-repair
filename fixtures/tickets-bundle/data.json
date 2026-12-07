@@ -1,0 +1,12 @@
+[
+  {"id":"WX-3104","title":"仓储设备面板失去响应","team":"仓储支持","priority":"urgent","status":"open"},
+  {"id":"WX-3103","title":"配送签收照片无法上传","team":"配送支持","priority":"high","status":"resolved"},
+  {"id":"WX-3102","title":"门店收银日报生成延迟","team":"门店支持","priority":"high","status":"in-progress"},
+  {"id":"WX-3101","title":"仓库调拨单缺少货位","team":"仓储支持","priority":"normal","status":"open"},
+  {"id":"WX-3100","title":"夜班交接通知发送失败","team":"调度支持","priority":"urgent","status":"in-progress"},
+  {"id":"WX-3099","title":"合作方联系人信息待同步","team":"调度支持","priority":"normal","status":"resolved"},
+  {"id":"WX-3098","title":"前置仓温度记录未刷新","team":"仓储支持","priority":"high","status":"open"},
+  {"id":"WX-3097","title":"门店打印机重复出单","team":"门店支持","priority":"normal","status":"resolved"},
+  {"id":"WX-3096","title":"运单批量导出缺少备注","team":"配送支持","priority":"normal","status":"open"},
+  {"id":"WX-3095","title":"自提点导航定位偏移","team":"配送支持","priority":"normal","status":"in-progress"}
+]

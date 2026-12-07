@@ -3,6 +3,7 @@ import {constants} from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {RUNS} from './paths.mjs';
+import {observedFixtureRequests} from './repair-loop.mjs';
 
 const PNG_SIGNATURE=Buffer.from([137,80,78,71,13,10,26,10]);
 const MAX_IMAGE_BYTES=8*1024*1024;
@@ -123,6 +124,9 @@ async function projectPhase(value,context){
       code:redactText(item?.code||'',context,100),
       detail:redactText(item?.detail||'',context,8000),
       ...(item?.evidence?{evidence:publicEvidence(item.evidence,context)}:{}),
+      ...(item?.observedRequests?{observedRequests:observedFixtureRequests(item.observedRequests).map(entry=>({
+        ...entry,requestPath:redactText(entry.requestPath,context,2048),
+      }))}:{}),
     })),
     screenshots:projectedScreenshots,
   };
@@ -173,7 +177,7 @@ function conclusion(record){
     ?{title:'反例已被验收拒绝',tone:'good',note:'公开检查通过、隐藏数据检查拒绝过拟合补丁。这是验收能力的反例验证，不计入模型修复成绩。'}
     :{title:'反例验证尚未达到预期拒绝条件',tone:'warn',note:'未确认完整的预期拒绝条件；本次运行不计入模型修复成绩。'};
   if(record.mode==='reference')return {title:record.completeAcceptance?'人工参考补丁通过本次验收':'人工参考补丁尚未通过完整验收',tone:record.completeAcceptance?'good':'warn',note:'补丁由开发者编写，用于检查复现、应用补丁、独立验收和证据封存流程；不计入模型自动修复成绩。'};
-  if(record.mode==='model')return {title:record.modelRepairAccepted?'模型候选通过本次独立验收':'模型候选尚未通过完整验收',tone:record.modelRepairAccepted?'good':'warn',note:'结论只覆盖当前库存用例及本次公开、隐藏数据检查，不代表任意项目或任意故障的修复能力。'};
+  if(record.mode==='model')return {title:record.modelRepairAccepted?'模型候选通过本次独立验收':'模型候选尚未通过完整验收',tone:record.modelRepairAccepted?'good':'warn',note:'结论只覆盖本次用例及实际执行的公开、隐藏数据检查。'};
   return {title:'运行模式未知',tone:'warn',note:'模式未确认，不计入模型修复成绩。'};
 }
 
@@ -204,7 +208,7 @@ function projectModelInfo(value,context){
     disableThinking:typeof value.disableThinking==='boolean'?value.disableThinking:null,
     temperature:typeof value.temperature==='number'&&Number.isFinite(value.temperature)&&value.temperature>=0&&value.temperature<=2?value.temperature:null,
     topP:typeof value.topP==='number'&&Number.isFinite(value.topP)&&value.topP>0&&value.topP<=1?value.topP:null,
-    outputFormat:['edits','javascript'].includes(value.outputFormat)?value.outputFormat:null,
+    outputFormat:['edits','javascript','bundle-edits','bundle-source'].includes(value.outputFormat)?value.outputFormat:null,
     source:value.source==='institution-provided'?'institution-provided':'unspecified',
   };
 }
@@ -212,7 +216,12 @@ function projectModelInfo(value,context){
 function checkTable(phase){
   if(!phase)return '<p class="muted">该阶段尚无检查记录。</p>';
   const count=phase.checks.filter(item=>item.passed).length;
-  return `<p class="phase-count">${count} / ${phase.checks.length} 项检查通过</p><table><thead><tr><th>检查项目</th><th>结果</th><th>观察与依据</th></tr></thead><tbody>${phase.checks.map(item=>`<tr><td>${escape(item.name)}</td><td class="${item.passed?'pass':'fail'}">${item.passed?'通过':'未通过'}${item.kind==='execution'?'<br>执行异常':''}</td><td>${escape(item.detail)}${item.code?`<small>${escape(item.code)}</small>`:''}${item.evidence?`<pre>${escape(JSON.stringify(item.evidence,null,2))}</pre>`:''}</td></tr>`).join('')}</tbody></table>`;
+  return `<p class="phase-count">${count} / ${phase.checks.length} 项检查通过</p><table><thead><tr><th>检查项目</th><th>结果</th><th>观察与依据</th></tr></thead><tbody>${phase.checks.map(item=>`<tr><td>${escape(item.name)}</td><td class="${item.passed?'pass':'fail'}">${item.passed?'通过':'未通过'}${item.kind==='execution'?'<br>执行异常':''}</td><td>${escape(item.detail)}${item.code?`<small>${escape(item.code)}</small>`:''}${requestTrace(item.observedRequests)}${item.evidence?`<pre>${escape(JSON.stringify(item.evidence,null,2))}</pre>`:''}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function requestTrace(entries){
+  if(!entries?.length)return '';
+  return '<small>响应先后顺序</small><pre>'+escape(entries.map(entry=>entry.status+' '+entry.requestPath).join('\n'))+'</pre>';
 }
 
 function phaseSection(name,phase,images){
@@ -228,6 +237,8 @@ function attemptsSection(record,images){
 function renderHtml(record,images){
   const verdict=conclusion(record);
   const integrity=record.integrity;
+  const strategyLabel={'single-pass':'单轮修复','feedback-loop':'反馈修复'}[record.strategy];
+  const outputLabel={edits:'精确编辑（edits）',javascript:'完整源码（javascript）','bundle-edits':'多文件精确编辑','bundle-source':'按文件提供完整源码'}[record.modelInfo?.outputFormat]||'未提供';
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>问修证据报告 · ${escape(record.caseTitle)}</title>
 <style>
@@ -236,8 +247,10 @@ function renderHtml(record,images){
 </style></head><body><main>
 <header><div class="eyebrow">WENXIU / 问修 · 可核查的故障修复证据</div><h1>${escape(record.caseTitle)}</h1><p class="subtitle">独立离线报告 · 截图内嵌 · 无脚本 · 可用浏览器打印为 PDF</p></header>
 <div class="verdict ${verdict.tone}"><strong>${escape(verdict.title)}</strong><p>${escape(verdict.note)}</p></div>
+${strategyLabel?`<p class="muted">修复策略 · ${strategyLabel}</p>`:''}
+${typeof record.workspacePublished==='boolean'?`<p class="muted">${record.workspacePublished?'整组补丁已通过验收，运行入口已切换到候选副本。':'运行入口保留原工作副本。'}</p>`:''}
 <dl><dt>运行编号</dt><dd>${escape(record.id)}</dd><dt>运行模式</dt><dd>${escape(modeLabels[record.mode]||record.mode)}</dd><dt>补丁来源</dt><dd>${escape(sourceLabels[record.source]||record.source||'尚未生成')}<small>${escape(record.source)}</small></dd><dt>开始时间</dt><dd>${escape(formatTime(record.startedAt))}</dd><dt>结束时间</dt><dd>${escape(formatTime(record.finishedAt))}</dd><dt>原始运行状态</dt><dd>${escape(statusLabels[record.status]||record.status)}</dd><dt>故障描述</dt><dd>${escape(record.description)}</dd><dt>本次摘要</dt><dd>${escape(record.summary)}</dd></dl>
-${record.modelInfo?`<section><h2>模型参数摘要</h2><dl><dt>模型名称</dt><dd>${escape(record.modelInfo.name||'未提供')}</dd><dt>资源来源</dt><dd>${record.modelInfo.source==='institution-provided'?'教研室提供':'未指定'}</dd><dt>输出上限</dt><dd>${escape(record.modelInfo.maxTokens??'未提供')} tokens</dd><dt>请求超时</dt><dd>${escape(record.modelInfo.timeoutSeconds??'未提供')} 秒</dd><dt>思考模式</dt><dd>${record.modelInfo.disableThinking===true?'关闭':record.modelInfo.disableThinking===false?'未关闭':'未提供'}</dd><dt>Temperature</dt><dd>${escape(record.modelInfo.temperature??'未提供')}</dd><dt>Top P</dt><dd>${escape(record.modelInfo.topP??'未提供')}</dd><dt>输出格式</dt><dd>${record.modelInfo.outputFormat==='edits'?'精确编辑（edits）':record.modelInfo.outputFormat==='javascript'?'完整源码（javascript）':'未提供'}</dd></dl><p class="muted">这是非敏感配置摘要，不代表调用成功；输出上限不是实际 Token 用量。报告不包含接口地址或密钥。</p></section>`:''}
+${record.modelInfo?`<section><h2>模型参数摘要</h2><dl><dt>模型名称</dt><dd>${escape(record.modelInfo.name||'未提供')}</dd><dt>资源来源</dt><dd>${record.modelInfo.source==='institution-provided'?'教研室提供':'未指定'}</dd><dt>输出上限</dt><dd>${escape(record.modelInfo.maxTokens??'未提供')} tokens</dd><dt>请求超时</dt><dd>${escape(record.modelInfo.timeoutSeconds??'未提供')} 秒</dd><dt>思考模式</dt><dd>${record.modelInfo.disableThinking===true?'关闭':record.modelInfo.disableThinking===false?'未关闭':'未提供'}</dd><dt>Temperature</dt><dd>${escape(record.modelInfo.temperature??'未提供')}</dd><dt>Top P</dt><dd>${escape(record.modelInfo.topP??'未提供')}</dd><dt>输出格式</dt><dd>${outputLabel}</dd></dl><p class="muted">这是非敏感配置摘要，不代表调用成功；输出上限不是实际 Token 用量。报告不包含接口地址或密钥。</p></section>`:''}
 <section><h2>执行阶段</h2><table><thead><tr><th>阶段</th><th>状态</th><th>记录</th></tr></thead><tbody>${record.steps.map(item=>`<tr><td>${escape(item.title)}</td><td>${escape(statusLabels[item.status]||item.status)}</td><td>${escape(item.detail)}</td></tr>`).join('')}</tbody></table></section>
 ${attemptsSection(record,images)}
 ${phaseSection('1. 修复前：故障复现',record.baseline,images)}
@@ -274,10 +287,15 @@ export async function writeEvidenceReport(record,runDir){
     protectedFileCount:Number.isSafeInteger(record.integrity.protectedFileCount)?record.integrity.protectedFileCount:null,
     baselineScriptHash:text(record.integrity.baselineScriptHash),
     patchedScriptHash:text(record.integrity.patchedScriptHash),
+    ...(typeof record.integrity.originalWorkspaceUnchanged==='boolean'?{originalWorkspaceUnchanged:record.integrity.originalWorkspaceUnchanged}:{}),
+    ...(typeof record.integrity.stagedCandidateUnchanged==='boolean'?{stagedCandidateUnchanged:record.integrity.stagedCandidateUnchanged}:{}),
   }:null;
   const report={
     schemaVersion:1,id:text(record.id),caseId:text(record.caseId),caseTitle:text(record.caseTitle||titles[record.caseId]||record.caseId||'故障修复验证'),
     mode:text(record.mode),status:text(record.status),source:text(record.source||record.patch?.source||''),
+    ...(typeof record.workspacePublished==='boolean'?{workspacePublished:record.workspacePublished}:{}),
+    ...(['single-pass','feedback-loop'].includes(record.strategy)?{strategy:record.strategy}:{}),
+    ...(typeof record.pairedDatasetSha256==='string'&&/^[a-f0-9]{64}$/.test(record.pairedDatasetSha256)?{pairedDatasetSha256:record.pairedDatasetSha256}:{}),
     startedAt:text(record.startedAt),finishedAt:text(record.finishedAt),description:text(record.description),summary:text(record.summary),error:record.error?text(record.error):null,
     expectedRejection:record.mode==='negative-control'&&record.expectedRejection===true,
     steps:(Array.isArray(record.steps)?record.steps:[]).slice(0,100).map(item=>({id:text(item?.id),title:text(item?.title),status:text(item?.status),detail:text(item?.detail)})),
@@ -288,7 +306,8 @@ export async function writeEvidenceReport(record,runDir){
     heldoutDataset:projectHeldoutDataset(record.heldoutDataset,context),
     modelInfo:projectModelInfo(record.modelInfo,context),
     integrity,
-    patch:record.patch&&typeof record.patch==='object'?{diff:text(record.patch.diff),explanation:text(record.patch.explanation),source:text(record.patch.source)}:null,
+    patch:record.patch&&typeof record.patch==='object'?{diff:text(record.patch.diff),explanation:text(record.patch.explanation),source:text(record.patch.source),
+      ...(Array.isArray(record.patch.changedFiles)?{changedFiles:record.patch.changedFiles.filter(name=>typeof name==='string'&&/^[a-z][a-z0-9-]*\.js$/.test(name)).slice(0,2)}:{})}:null,
   };
   report.completeAcceptance=report.status==='passed'&&completePhase(report.validation)&&completePhase(report.heldout)&&report.integrity?.protectedFilesUnchanged===true;
   report.modelRepairAccepted=report.mode==='model'&&report.completeAcceptance;
