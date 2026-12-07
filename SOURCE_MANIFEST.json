@@ -146,8 +146,8 @@
   },
   {
     "file": "docs/三分钟演示脚本.md",
-    "bytes": 8270,
-    "sha256": "bc3006d7b84c9f0130a5503bfaf960e4fdf406036de1d00cab9268203b39d704"
+    "bytes": 8178,
+    "sha256": "ed32146ea9b2a29a5bf233c3fc9aa939011ba05b82e2162b2f5898606f614e1f"
   },
   {
     "file": "docs/参赛技术方案.md",
@@ -231,13 +231,13 @@
   },
   {
     "file": "fixtures/variants/inventory-category-switch.js",
-    "bytes": 3469,
-    "sha256": "19f4538cc105446cef1b2d8c3b5a14269afc8020c91312d0a454668219ffaa04"
+    "bytes": 3385,
+    "sha256": "6d3cccd8326ad71e0cee29d6cfdf0e343c8d3beafd4431f3ae7527b30627c673"
   },
   {
     "file": "fixtures/variants/inventory-reset-state.js",
-    "bytes": 3433,
-    "sha256": "4b559da6215398afee9e485e1a2115416cc69b0185f144ead33d68927ca9c839"
+    "bytes": 3350,
+    "sha256": "bf3737ede7d44f3f5f73db32a6028625fa24f122b7a1e9be50a489c938dd005d"
   },
   {
     "file": "LICENSE",
@@ -271,8 +271,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 22408,
-    "sha256": "9fb2796ab4b53e6d252a9e7ab8c52f838bf9439b779507cfc62888af38e6935c"
+    "bytes": 22963,
+    "sha256": "e10424cd913007dd52a52ba46990425f696c3f1fcb2903b706f5ff53f6d63038"
   },
   {
     "file": "reference/app.fixed.js",
@@ -321,8 +321,8 @@
   },
   {
     "file": "scripts/package_delivery.py",
-    "bytes": 11092,
-    "sha256": "fe272a0d5776fc622af8a3147ebb0655cf6bc36a38d22fc838de95c6164f90d2"
+    "bytes": 11091,
+    "sha256": "659574728cfbf9226f634518bd4c9ad5fea04dcc1e9c88b3a48ad4c760f5a7cd"
   },
   {
     "file": "scripts/package_semifinal.py",
@@ -386,8 +386,8 @@
   },
   {
     "file": "src/engine.mjs",
-    "bytes": 18779,
-    "sha256": "ad51c084c65cbabd831f04b0f13ff28f428874f9455f6ab7292f0598c9b8fb8a"
+    "bytes": 18541,
+    "sha256": "8fd6e0c97d1929caa9e77a2f257f1cb7088e6cac30897063debb2d90dcca60df"
   },
   {
     "file": "src/http-body.mjs",
@@ -516,8 +516,8 @@
   },
   {
     "file": "verification/baseline-observed.fixture.json",
-    "bytes": 2277,
-    "sha256": "166b644ac21abb976a9802b750243cf80e7de743d5aea1a341a702eb4e11d3a3"
+    "bytes": 2211,
+    "sha256": "1eafb8470412264ee470c471c0ea0073cab92874714024e9dce3551c3f6c1453"
   },
   {
     "file": "verification/baseline.mjs",
@@ -561,7 +561,7 @@
   },
   {
     "file": "verification/verify.mjs",
-    "bytes": 13356,
-    "sha256": "ce431558aa6e3502315661482fbf55278c5a310971e748fd4fa54cded0c2884d"
+    "bytes": 13108,
+    "sha256": "5e073a4aef409d965983e89cc3a8de540db54a6a89115e814f95a853e22e66fc"
   }
 ]

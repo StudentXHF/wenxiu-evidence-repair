@@ -1,5 +1,10 @@
 # 问修：可验证的 Web 故障修复
 
+## 版本入口
+
+- 2026 年 12 月 7 日提交的复赛 DEMO 对应此前固定版本。 [复赛版源码](https://github.com/StudentXHF/wenxiu-evidence-repair/tree/d83493ab141fef3ff1fcd4c78e218be9460fd533)
+- 后续增强版增加工单队列、受控双文件修复、配对对照及 35B 实测摘要。 [增强版源码](https://github.com/StudentXHF/wenxiu-evidence-repair/tree/enhanced) · [脱敏实测证据](https://github.com/StudentXHF/wenxiu-evidence-repair/blob/enhanced/docs/evidence/paired-bundle-qwen36-20261207.json)
+
 ## 2026-12-05 发布复核与组件体验
 
 已从公开GitHub仓库重新下载干净副本，按 `npm ci`、`npm start` 启动独立Chrome后端，三个参考修复场景均通过公开/隐藏各12项检查，独立过拟合反例公开12/12、隐藏1/12，被拒绝。此项验证部署和验收流程，不计为新模型修复成绩，也不代表全新电脑验证。
@@ -147,7 +152,7 @@ Node 检查：`npm test`。Python 边界检查：`.\.venv\Scripts\python.exe -m 
 
 演示材料使用实际运行证据回放与本地生成旁白，明确标注并非现场完整操作录屏，当前成片约 **2 分 32.2 秒**。视频以历史翻页通过记录为主案例，并总结重置、分类切换两次通过，明确不保证每次成功；本说明另列最新翻页回归失败。人工参考和过拟合反例分别标识。当前三个合成场景不足以证明对任意 Web 项目的泛化能力，后续仍需真实项目缺陷与固定配置重复试验。
 
-初赛作品已通过华为云1300000328赛事入口提交，后续官方晋级名单确认GT-StudentXHF／问修进入复赛。提交凭证在源码同级交付材料目录中；复赛材料尚未提交。技术方案、演示脚本及交付自查见 `docs/`。
+初赛作品已通过华为云1300000328赛事入口提交，后续官方晋级名单确认GT-StudentXHF／问修进入复赛。提交凭证在源码同级交付材料目录中；复赛 DEMO 已于 2026 年 12 月 7 日提交。技术方案、演示脚本及交付自查见 `docs/`。
 
 ## 可选：重建 PDF 与演示视频
 
